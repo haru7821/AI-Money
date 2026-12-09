@@ -7,7 +7,7 @@
 결과: storybook/art/<look>/<scene>.jpg  (1024px JPEG, Pages에 그대로 배포)
 키는 환경의 Network secret(x-goog-api-key)으로 주입. 코드에 키 없음.
 """
-import argparse, base64, io, json, pathlib, sys, time, urllib.request, urllib.error
+import argparse, os, base64, io, json, pathlib, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
@@ -44,7 +44,7 @@ def call(model, parts, tries=4):
     for t in range(tries):
         try:
             req = urllib.request.Request(f"{API}/models/{model}:generateContent", data=json.dumps(body).encode(),
-                    headers={"Content-Type": "application/json", "x-goog-api-key": "injected-by-proxy"})
+                    headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "injected-by-proxy")})
             with urllib.request.urlopen(req, timeout=300) as r: res = json.load(r)
             for p in res["candidates"][0]["content"]["parts"]:
                 if "inlineData" in p: return base64.b64decode(p["inlineData"]["data"])

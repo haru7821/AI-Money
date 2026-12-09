@@ -48,7 +48,7 @@ def scenes(o):
 def call(model, parts):
     body = {"contents": [{"parts": parts}], "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "1:1"}}}
     req = urllib.request.Request(f"{API}/models/{model}:generateContent", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json", "x-goog-api-key": "injected-by-proxy"})
+                                 headers={"Content-Type": "application/json", "x-goog-api-key": os.environ.get("GEMINI_API_KEY", "injected-by-proxy")})
     with urllib.request.urlopen(req, timeout=300) as r:
         res = json.load(r)
     for part in res["candidates"][0]["content"]["parts"]:
