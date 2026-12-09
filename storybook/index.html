@@ -22,7 +22,7 @@ input{width:100%;padding:10px 12px;border:1.5px solid #e6d8c6;border-radius:10px
 iframe{width:100%;height:calc(100vh - 40px);border:0;border-radius:18px;background:#ddd}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}form{position:static}iframe{height:80vh}}
 </style></head><body>
-<header><h1>우리 아이가 주인공인 <span>산타 동화책</span></h1><p>정보를 입력하면 오른쪽에서 바로 미리보기가 만들어져요. 마음에 들면 주문 코드를 복사해 주문하세요.</p></header>
+<header><h1>우리 아이가 주인공인 <span>산타 동화책</span></h1><p>무료로 미리 만들어 보세요. 정보를 바꾸면 미리보기 책이 바로 바뀌어요. (휴대폰은 아래로 내리면 책이 보여요)</p></header>
 <div class="wrap">
 <form id="f" onsubmit="return false">
  <h2>1. 아이 정보</h2>
@@ -40,9 +40,7 @@ iframe{width:100%;height:calc(100vh - 40px);border:0;border-radius:18px;backgrou
  <label>옷 색</label><div class="sw" data-k="outfit"><button data-v="#4a90d9" class="on"><i class="dot" style="background:#4a90d9"></i>파랑</button><button data-v="#e86a92"><i class="dot" style="background:#e86a92"></i>분홍</button><button data-v="#3fa36b"><i class="dot" style="background:#3fa36b"></i>초록</button><button data-v="#f2b631"><i class="dot" style="background:#f2b631"></i>노랑</button><button data-v="#8e6bd6"><i class="dot" style="background:#8e6bd6"></i>보라</button></div>
  <label>안경</label><div class="sw" data-k="glasses"><button data-v="" class="on">없음</button><button data-v="1">있음</button></div>
  <label>주근깨</label><div class="sw" data-k="freckles"><button data-v="" class="on">없음</button><button data-v="1">있음</button></div>
- <div class="code"><b>주문 코드</b><p>아래 코드를 복사해 주문할 때 '주문 코드' 칸에 붙여넣어 주세요.</p>
-  <textarea id="code" readonly></textarea>
-  <button class="btn b1" id="copy">주문 코드 복사</button>
+ <div class="code"><b>마음에 드시나요?</b><p>주문하시면 워터마크 없는 완성본을 직접 만들 수 있는 전용 링크를 보내드려요. 지금 입력한 내용은 그대로 옮겨 적으시면 돼요.</p>
   <a class="btn b2" id="buy" href="#" onclick="return false" style="opacity:.6">스토어 오픈 준비 중</a></div>
 </form>
 <iframe id="pv" title="미리보기"></iframe>
@@ -55,9 +53,8 @@ const compact=d=>[d.name,d.age,d.gift,d.deed,d.town,d.family,d.from,["hair","hai
 function order(){const d=Object.fromEntries(new FormData(f));d.age=+d.age||5;d.year=2026;d.look={...look};
   for(const k of['name','gift','deed','town','family','from']) d[k]=(d[k]||'').trim()||({name:'우리아이',gift:'선물',deed:'친구를 도와준',town:'우리 동네',family:'가족들',from:'사랑하는 가족'})[k];
   return d;}
-let t; function update(){clearTimeout(t);t=setTimeout(()=>{const c=enc(compact(order()));document.getElementById('code').value=c;document.getElementById('pv').src='book.html?v='+Date.now()+'#d='+c;},350);}
+let t; function update(){clearTimeout(t);t=setTimeout(()=>{const c=enc(compact(order()));document.getElementById('pv').src='book.html?v='+Date.now()+'#d='+c;},350);}
 document.querySelectorAll('.sw').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');look[g.dataset.k]=['glasses','freckles'].includes(g.dataset.k)?!!b.dataset.v:b.dataset.v;update();}));
 f.addEventListener('input',update);
-document.getElementById('copy').onclick=()=>{navigator.clipboard.writeText(document.getElementById('code').value);document.getElementById('copy').textContent='복사 완료!';setTimeout(()=>document.getElementById('copy').textContent='주문 코드 복사',1500);};
 update();
 </script></body></html>
