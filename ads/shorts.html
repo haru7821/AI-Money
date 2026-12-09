@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Jua;src:url(../storybook/fonts/jua-korean-400-normal.woff2),url(../storybook/fonts/jua-latin-400-normal.woff2)}
+@font-face{font-family:Gowun;src:url(../storybook/fonts/gowun-dodum-korean-400-normal.woff2),url(../storybook/fonts/gowun-dodum-latin-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#0f1838,#4a2c6e);font-family:Jua,sans-serif;color:#fff}
+.layer{position:absolute;inset:0;opacity:0}
+.cap{position:absolute;left:60px;right:60px;text-align:center;line-height:1.25;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.yellow{color:#ffe08a}
+.book{position:absolute;left:90px;width:900px;height:900px;border-radius:24px;box-shadow:0 40px 80px rgba(0,0,0,.5);background-size:cover}
+.chip{display:inline-block;background:#e74c3c;color:#fff;padding:14px 34px;border-radius:999px;font-size:48px}
+.btn{display:inline-block;background:#ffe08a;color:#7a2e1f;padding:30px 60px;border-radius:999px;font-size:64px}
+#snow i{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;opacity:.8}
+</style></head><body>
+<div id="snow"></div>
+<div class="layer" id="s1"><div class="cap" style="top:170px;font-size:84px">우리 아이 이름을 부르는</div><div class="cap yellow" style="top:290px;font-size:132px">산타 동화책</div>
+ <div class="book" id="cover1" style="top:620px;background-image:url(../storybook/out/sample_pages/p00.png)"></div></div>
+<div class="layer" id="s2"><div class="cap" style="top:170px;font-size:84px" id="s2a">이름과 모습만 알려주세요</div><div class="cap yellow" style="top:300px;font-size:100px" id="s2b">세상에 단 한 권</div>
+ <div class="book" id="cA" style="top:620px;background-image:url(../storybook/out/sample_pages/p00.png)"></div>
+ <div class="book" id="cB" style="top:620px;background-image:url(../storybook/out/sample2_pages/p00.png)"></div></div>
+<div class="layer" id="s3"><div class="cap" style="top:200px;font-size:84px" id="s3cap"></div>
+ <div class="book" id="pg" style="top:560px"></div></div>
+<div class="layer" id="s5" style="text-align:center">
+ <div style="position:absolute;top:220px;width:100%"><span class="chip">크리스마스 한정</span></div>
+ <div class="cap" style="top:380px;font-size:96px">아이가 주인공인<br><span class="yellow">12페이지 그림책</span></div>
+ <div class="cap" style="top:700px;font-family:Gowun;font-size:52px;line-height:1.7">이름 · 헤어 · 옷 색 · 받고 싶은 선물<br>올해 한 착한 일까지 담아<br>주문 후 24시간 안에 PDF로 보내드려요</div>
+ <div class="cap" style="top:1130px;font-size:150px" ><span class="yellow">9,900</span>원</div>
+ <div style="position:absolute;top:1420px;width:100%"><span class="btn" id="cta">프로필 링크에서 주문</span></div>
+ <div class="cap" style="top:1680px;font-family:Gowun;font-size:40px;opacity:.8">집에서 출력하거나 태블릿으로 읽어주세요</div></div>
+<script>
+const snow=document.getElementById('snow'), flakes=[]; let sd=3; const r=()=>(sd=sd*16807%2147483647)/2147483647;
+for(let i=0;i<70;i++){const e=document.createElement('i');const f={e,x:r()*1080,y:r()*1920,v:40+r()*80,s:.5+r()};e.style.transform=`scale(${f.s})`;snow.appendChild(e);flakes.push(f);}
+const $=id=>document.getElementById(id), cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), e=t=>1-Math.pow(1-cl(t),3);
+const fade=(t,a,b,d=.35)=>cl((t-a)/d)*cl((b-t)/d);
+const pages=[["sample_pages/p02.png","산타가 아이 이름을<br>불러줘요"],["sample_pages/p05.png","올해 한 <span class=yellow>착한 일</span>까지<br>기억해요"],["sample2_pages/p07.png","올해의 반짝반짝 어린이<br><span class=yellow>금빛 배지</span>까지"],["sample_pages/p10.png","마지막 장엔<br><span class=yellow>산타의 편지</span>"]];
+window.render=t=>{
+  flakes.forEach(f=>{f.e.style.left=f.x+'px';f.e.style.top=((f.y+f.v*t)%1920)+'px'});
+  $('s1').style.opacity=fade(t,0,3.2,.25); $('cover1').style.transform=`translateY(${(1-e((t-.8)/.8))*1100}px) rotate(${-4+e((t-.8)/.8)*4}deg)`;
+  $('s2').style.opacity=fade(t,3.2,6.6,.2); $('cB').style.opacity=cl((t-4.7)/.4); $('cA').style.transform=$('cB').style.transform=`scale(${1+ (t-3.2)*0.01})`;
+  const s3=t>=6.6&&t<15.4; $('s3').style.opacity=s3?fade(t,6.6,15.4,.2):0;
+  if(s3){const i=Math.min(3,Math.floor((t-6.6)/2.2)), lt=(t-6.6)-i*2.2; $('pg').style.backgroundImage=`url(../storybook/out/${pages[i][0]})`;
+    $('s3cap').innerHTML=pages[i][1]; $('pg').style.transform=`translateX(${(1-e(lt/.35))*1100}px) scale(${1.0+lt*0.02})`;}
+  $('s5').style.opacity=cl((t-15.4)/.3); $('cta').style.transform=`scale(${1+0.05*Math.sin(t*6)})`;
+};
+render(0);
+</script></body></html>

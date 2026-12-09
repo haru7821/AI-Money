@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>크리스마스 맞춤 동화책</title>
+<style>
+@font-face{font-family:Jua;src:url(fonts/jua-korean-400-normal.woff2) format("woff2"),url(fonts/jua-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Gowun;src:url(fonts/gowun-dodum-korean-400-normal.woff2) format("woff2"),url(fonts/gowun-dodum-latin-400-normal.woff2) format("woff2")}
+@page{size:210mm 210mm;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ddd}
+.page{width:210mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page svg.art{position:absolute;inset:0;width:100%;height:100%}
+.text{position:absolute;left:7%;right:7%;bottom:5.5%;background:rgba(255,253,246,.93);border-radius:22px;padding:18px 26px;font-family:Gowun,sans-serif;font-size:17.5px;line-height:1.75;color:#3a2e2a;box-shadow:0 6px 20px rgba(0,0,0,.18);word-break:keep-all}
+.text b{font-family:Jua,sans-serif;font-weight:400;color:#c0392b}
+.title{position:absolute;top:8%;left:0;right:0;text-align:center;font-family:Jua,sans-serif;color:#fff8e7;text-shadow:0 4px 0 #8e2b20,0 8px 18px rgba(0,0,0,.4)}
+.title .t1{font-size:50px;line-height:1.15}
+.title .t2{font-size:34px;margin-top:6px;color:#ffe08a}
+.byline{position:absolute;bottom:3%;left:0;right:0;text-align:center;font-family:Gowun,sans-serif;color:#5a4a6a;font-size:14px;letter-spacing:.1em}
+.letter{position:absolute;inset:11% 12%;font-family:Gowun,sans-serif;color:#4a3426;font-size:19.5px;line-height:2;word-break:keep-all}
+.letter h2{font-family:Jua,sans-serif;font-weight:400;font-size:26px;color:#a23b2a;margin-bottom:14px}
+.letter .sign{text-align:right;margin-top:18px;font-family:Jua,sans-serif;font-size:20px;color:#a23b2a}
+.endnote{position:absolute;top:50%;left:12%;right:12%;transform:translateY(-50%);text-align:center;font-family:Gowun,sans-serif;color:#fff8e7;font-size:18px;line-height:2}
+.endnote .big{font-family:Jua,sans-serif;font-size:30px;color:#ffe08a;display:block;margin-bottom:10px}
+.pno{position:absolute;bottom:2%;left:0;right:0;text-align:center;font:12px Gowun,sans-serif;color:rgba(255,255,255,.7)}
+</style>
+</head>
+<body>
+<div id="book"></div>
+<script>
+// ===================== 주문 데이터 =====================
+const O = window.ORDER || {
+  name:"서준", age:6, gift:"공룡 로봇", deed:"동생에게 장난감을 양보한", town:"우리 동네",
+  family:"엄마랑 아빠", from:"엄마 아빠", year:2026,
+  look:{skin:"#f5d0b0", hair:"short", hairColor:"#3b2a20", outfit:"#4a90d9", glasses:false}
+};
+
+// ===================== 한국어 조사 =====================
+const hasB = w => { const c = w.charCodeAt(w.length-1); return c>=0xAC00 && c<=0xD7A3 && (c-0xAC00)%28!==0; };
+const j = (w,a,b) => w + (hasB(w)?a:b);          // j(gift,"과","와")
+const call = hasB(O.name) ? O.name+"이" : O.name; // 서준 -> 서준이, 하나 -> 하나
+const N = {
+  neun: call+"는", ga: call+"가", ege: call+"에게", do: call+"도",
+  voc: O.name + (hasB(O.name)?"아":"야"), plain: O.name
+};
+const B = s => `<b>${s}</b>`;
+
+// ===================== 그림 부품 =====================
+let seed = 7; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647;
+const L = O.look;
+function stars(n, h=620){ let s=""; for(let i=0;i<n;i++){const x=rnd()*1000,y=rnd()*h,r=rnd()*2.6+0.8;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.5+rnd()*0.5}"/>`;} return s; }
+function snow(n, y0=0, y1=1000){ let s=""; for(let i=0;i<n;i++){const x=rnd()*1000,y=y0+rnd()*(y1-y0),r=rnd()*5+2;s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.6+rnd()*0.4}"/>`;} return s; }
+const sky = (id,a="#14203f",b="#3b2d6b") => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1000" height="1000" fill="url(#${id})"/>`;
+const moon = (x,y,r=70) => `<circle cx="${x}" cy="${y}" r="${r*1.6}" fill="#fff6d0" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff3c4"/><circle cx="${x-r*.3}" cy="${y-r*.15}" r="${r*.14}" fill="#efe0a8"/><circle cx="${x+r*.3}" cy="${y+r*.3}" r="${r*.1}" fill="#efe0a8"/>`;
+const hill = (y, c="#eef4fb") => `<path d="M0 ${y} Q250 ${y-60} 500 ${y-10} T1000 ${y-30} V1000 H0Z" fill="${c}"/>`;
+function pine(x,y,s=1,snowy=true){ return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-30" width="18" height="34" fill="#6b4226"/>
+ <path d="M0 -230 L70 -120 L40 -120 L95 -30 L-95 -30 L-40 -120 L-70 -120Z" fill="#1f6b4a"/>
+ ${snowy?`<path d="M0 -230 L28 -187 Q10 -178 0 -190 Q-12 -176 -28 -187Z M-62 -120 L62 -120 Q40 -108 22 -118 Q0 -104 -22 -118 Q-40 -108 -62 -120Z" fill="#fff"/>`:""}</g>`; }
+function xmasTree(x,y,s=1){ let o=""; const cols=["#e74c3c","#f1c40f","#3498db","#e67e22","#ff7eb6"];
+  for(let i=0;i<14;i++){const t=rnd(), yy=-40-t*190, w=(1-t)*80; o+=`<circle cx="${(rnd()*2-1)*w}" cy="${yy}" r="7" fill="${cols[i%5]}"/>`;}
+  return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-12" y="-30" width="24" height="34" fill="#6b4226"/>
+  <path d="M0 -250 L75 -150 L45 -150 L105 -30 L-105 -30 L-45 -150 L-75 -150Z" fill="#23824f"/>
+  <path d="M-60 -110 Q0 -80 60 -125 M-85 -55 Q0 -20 85 -70" stroke="#ffd36b" stroke-width="5" fill="none"/>${o}
+  <path d="M0 -282 l9 20 22 2 -17 14 6 21 -20 -12 -20 12 6 -21 -17 -14 22 -2z" fill="#ffd200"/></g>`; }
+function gift(x,y,w,h,c,rib="#ffd200"){ return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" rx="5" fill="${c}"/><rect x="-7" y="${-h}" width="14" height="${h}" fill="${rib}"/><rect x="${-w/2}" y="${-h*0.62}" width="${w}" height="12" fill="${rib}"/><path d="M0 ${-h} q-30 -30 -34 -6 q-2 14 34 6 q30 -30 34 -6 q2 14 -34 6" fill="${rib}"/></g>`; }
+
+// 아이 캐릭터: 발 위치 (x,y), s 배율, pose: stand|wave|cheer|back|sit
+function kid(x,y,s=1,pose="stand",extra=""){
+  const hc=L.hairColor, sk=L.skin, oc=L.outfit;
+  const back = {long:`<path d="M-66 -238 Q-72 -150 -50 -140 L50 -140 Q72 -150 66 -238Z" fill="${hc}"/>`,
+                pigtails:`<circle cx="-72" cy="-215" r="26" fill="${hc}"/><circle cx="72" cy="-215" r="26" fill="${hc}"/>`}[L.hair]||"";
+  const front = {
+    short:`<path d="M-64 -232 Q-62 -300 0 -300 Q62 -300 64 -232 Q40 -262 0 -258 Q-30 -262 -64 -232Z" fill="${hc}"/>`,
+    long:`<path d="M-66 -228 Q-64 -302 0 -302 Q64 -302 66 -228 Q30 -268 -10 -262 Q-40 -258 -66 -228Z" fill="${hc}"/>`,
+    pigtails:`<path d="M-64 -232 Q-62 -300 0 -300 Q62 -300 64 -232 Q30 -266 0 -262 Q-30 -266 -64 -232Z" fill="${hc}"/>`,
+    curly:[[-50,-262],[-26,-288],[4,-296],[32,-286],[54,-262],[-60,-238],[62,-238]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="24" fill="${hc}"/>`).join("")
+  }[L.hair];
+  const armL = pose==="cheer"||pose==="wave" ? `<path d="M-40 -125 Q-80 -170 -78 -215" stroke="${oc}" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="-78" cy="-218" r="15" fill="${sk}"/>`
+                                              : `<path d="M-42 -125 Q-62 -90 -58 -55" stroke="${oc}" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="-58" cy="-50" r="15" fill="${sk}"/>`;
+  const armR = pose==="cheer" ? `<path d="M40 -125 Q80 -170 78 -215" stroke="${oc}" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="78" cy="-218" r="15" fill="${sk}"/>`
+             : pose==="reach" ? `<path d="M40 -125 Q85 -120 110 -135" stroke="${oc}" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="114" cy="-137" r="15" fill="${sk}"/>`
+                              : `<path d="M42 -125 Q62 -90 58 -55" stroke="${oc}" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="58" cy="-50" r="15" fill="${sk}"/>`;
+  const face = pose==="back" ? "" : `<ellipse cx="-22" cy="-222" rx="7" ry="9" fill="#2b1d16"/><ellipse cx="22" cy="-222" rx="7" ry="9" fill="#2b1d16"/>
+     <circle cx="-19" cy="-226" r="2.5" fill="#fff"/><circle cx="25" cy="-226" r="2.5" fill="#fff"/>
+     <circle cx="-38" cy="-200" r="10" fill="#ff9aa2" opacity=".6"/><circle cx="38" cy="-200" r="10" fill="#ff9aa2" opacity=".6"/>
+     ${pose==="wow"?`<ellipse cx="0" cy="-192" rx="9" ry="11" fill="#7a2e2e"/>`:`<path d="M-14 -198 Q0 -184 14 -198" stroke="#7a2e2e" stroke-width="5" fill="none" stroke-linecap="round"/>`}
+     ${L.glasses?`<g fill="none" stroke="#333" stroke-width="4"><circle cx="-22" cy="-222" r="17"/><circle cx="22" cy="-222" r="17"/><path d="M-5 -224 H5"/></g>`:""}`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <ellipse cx="0" cy="4" rx="55" ry="10" fill="#000" opacity=".15"/>
+    <rect x="-34" y="-70" width="28" height="70" rx="12" fill="${shade(oc,-40)}"/><rect x="6" y="-70" width="28" height="70" rx="12" fill="${shade(oc,-40)}"/>
+    <ellipse cx="-20" cy="-2" rx="22" ry="11" fill="#5a3b2a"/><ellipse cx="20" cy="-2" rx="22" ry="11" fill="#5a3b2a"/>
+    ${back}${armL}${armR}
+    <path d="M-48 -150 Q-52 -60 -44 -55 L44 -55 Q52 -60 48 -150 Q0 -170 -48 -150Z" fill="${oc}"/>
+    <path d="M-20 -150 Q0 -138 20 -150" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>
+    <circle cx="0" cy="-118" r="5" fill="#fff" opacity=".8"/><circle cx="0" cy="-94" r="5" fill="#fff" opacity=".8"/>
+    <circle cx="0" cy="-222" r="64" fill="${sk}"/>
+    <circle cx="-63" cy="-218" r="12" fill="${sk}"/><circle cx="63" cy="-218" r="12" fill="${sk}"/>
+    ${front}${face}${extra}</g>`;
+}
+function shade(hex,amt){ const n=parseInt(hex.slice(1),16); const c=k=>Math.max(0,Math.min(255,((n>>k)&255)+amt)); return "#"+[16,8,0].map(k=>c(k).toString(16).padStart(2,"0")).join(""); }
+
+function santa(x,y,s=1,pose="stand"){
+  const arm = pose==="give" ? `<path d="M-55 -150 Q-110 -140 -130 -160" stroke="#c0392b" stroke-width="40" stroke-linecap="round" fill="none"/><circle cx="-134" cy="-162" r="20" fill="#fff"/>`
+                            : `<path d="M-60 -160 Q-95 -110 -85 -70" stroke="#c0392b" stroke-width="40" stroke-linecap="round" fill="none"/><circle cx="-85" cy="-64" r="20" fill="#fff"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+   <ellipse cx="0" cy="4" rx="90" ry="14" fill="#000" opacity=".15"/>
+   <rect x="-50" y="-60" width="40" height="60" fill="#c0392b"/><rect x="10" y="-60" width="40" height="60" fill="#c0392b"/>
+   <ellipse cx="-30" cy="-2" rx="32" ry="15" fill="#222"/><ellipse cx="30" cy="-2" rx="32" ry="15" fill="#222"/>
+   ${arm}<path d="M60 -160 Q95 -110 85 -70" stroke="#c0392b" stroke-width="40" stroke-linecap="round" fill="none"/><circle cx="85" cy="-64" r="20" fill="#fff"/>
+   <ellipse cx="0" cy="-120" rx="88" ry="90" fill="#c0392b"/>
+   <rect x="-88" y="-108" width="176" height="24" fill="#2b2b2b"/><rect x="-18" y="-112" width="36" height="32" rx="4" fill="none" stroke="#f1c40f" stroke-width="7"/>
+   <path d="M0 -205 V-50" stroke="#fff" stroke-width="22"/>
+   <circle cx="0" cy="-262" r="58" fill="#f6cfae"/>
+   <path d="M-62 -255 Q-70 -170 0 -150 Q70 -170 62 -255 Q40 -215 0 -222 Q-40 -215 -62 -255Z" fill="#fff"/>
+   <path d="M-30 -228 Q-15 -240 0 -230 Q15 -240 30 -228 Q15 -220 0 -226 Q-15 -220 -30 -228Z" fill="#f2f2f2"/>
+   <ellipse cx="-20" cy="-270" rx="6" ry="7" fill="#2b1d16"/><ellipse cx="20" cy="-270" rx="6" ry="7" fill="#2b1d16"/>
+   <circle cx="0" cy="-250" r="11" fill="#f0a58a"/>
+   <path d="M-34 -286 Q-20 -296 -8 -288 M8 -288 Q20 -296 34 -286" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+   <path d="M-60 -290 Q-40 -360 30 -350 Q80 -340 95 -300" fill="#c0392b"/><circle cx="98" cy="-298" r="16" fill="#fff"/>
+   <rect x="-66" y="-302" width="132" height="26" rx="13" fill="#fff"/></g>`;
+}
+function reindeer(x,y,s=1,flip=false){
+  return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">
+   <path d="M-60 -60 L-66 0 M-30 -55 L-34 0 M40 -55 L44 0 M66 -60 L72 0" stroke="#7a5230" stroke-width="14" stroke-linecap="round"/>
+   <ellipse cx="0" cy="-80" rx="90" ry="45" fill="#a0693f"/><ellipse cx="0" cy="-65" rx="60" ry="22" fill="#d9b38c"/>
+   <path d="M70 -100 Q95 -140 110 -170" stroke="#a0693f" stroke-width="40" stroke-linecap="round"/>
+   <ellipse cx="128" cy="-185" rx="40" ry="32" fill="#a0693f"/>
+   <path d="M110 -210 Q100 -250 80 -265 M100 -240 Q85 -245 75 -240 M140 -212 Q150 -250 170 -262 M152 -240 Q165 -242 175 -236" stroke="#6b4226" stroke-width="8" stroke-linecap="round" fill="none"/>
+   <circle cx="164" cy="-180" r="15" fill="#ff2d2d"/><circle cx="164" cy="-180" r="26" fill="#ff2d2d" opacity=".25"/>
+   <circle cx="130" cy="-195" r="6" fill="#2b1d16"/><ellipse cx="96" cy="-205" rx="12" ry="7" fill="#7a5230" transform="rotate(-30 96 -205)"/>
+   <path d="M-88 -90 Q-110 -100 -105 -80" stroke="#a0693f" stroke-width="12" stroke-linecap="round" fill="none"/></g>`;
+}
+function sleigh(x,y,s=1,riders=""){
+  return `<g transform="translate(${x} ${y}) scale(${s})">${riders}
+   <path d="M-150 -40 Q-160 -140 -110 -150 L-60 -150 L-60 -80 L120 -80 Q150 -80 150 -40 Z" fill="#b3261e"/>
+   <path d="M-150 -40 L150 -40" stroke="#ffd200" stroke-width="10"/>
+   <path d="M-170 10 L160 10 Q200 10 200 -25" stroke="#ffd200" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <path d="M-100 -40 L-110 10 M90 -40 L100 10" stroke="#ffd200" stroke-width="8"/>
+   <path d="M-110 -150 q-10 30 10 40" stroke="#ffd200" stroke-width="6" fill="none"/></g>`;
+}
+function elf(x,y,s=1,c="#27ae60",cheer=false){
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+   <rect x="-20" y="-40" width="16" height="40" rx="6" fill="#c0392b"/><rect x="4" y="-40" width="16" height="40" rx="6" fill="#c0392b"/>
+   ${cheer?`<path d="M-24 -75 L-48 -115 M24 -75 L48 -115" stroke="${c}" stroke-width="14" stroke-linecap="round"/>`:`<path d="M-26 -75 L-36 -45 M26 -75 L36 -45" stroke="${c}" stroke-width="14" stroke-linecap="round"/>`}
+   <path d="M-30 -95 L30 -95 L36 -38 L-36 -38Z" fill="${c}"/><path d="M-36 -38 l12 10 12 -10 12 10 12 -10 12 10 12 -10" stroke="${c}" stroke-width="6" fill="none"/>
+   <circle cx="0" cy="-128" r="34" fill="#f6cfae"/><path d="M-30 -128 L-54 -140 L-32 -118Z M30 -128 L54 -140 L32 -118Z" fill="#f6cfae"/>
+   <circle cx="-11" cy="-130" r="4.5" fill="#2b1d16"/><circle cx="11" cy="-130" r="4.5" fill="#2b1d16"/>
+   <path d="M-9 -114 Q0 -106 9 -114" stroke="#7a2e2e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+   <path d="M-36 -148 Q0 -170 36 -148 L10 -215 Z" fill="${c}"/><circle cx="10" cy="-218" r="9" fill="#ffd200"/><rect x="-38" y="-156" width="76" height="14" rx="7" fill="#fff"/></g>`;
+}
+function house(x,y,s=1,lit=true){
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+   <rect x="-130" y="-170" width="260" height="170" fill="#e8b48a"/><rect x="70" y="-280" width="40" height="90" fill="#9b4f3a"/><rect x="64" y="-292" width="52" height="18" fill="#fff"/>
+   <path d="M-160 -165 L0 -290 L160 -165Z" fill="#8e3b2e"/><path d="M-165 -160 L0 -293 L165 -160 L150 -160 Q120 -175 100 -160 Q70 -178 40 -160 Q0 -180 -40 -162 Q-80 -178 -110 -160 Q-140 -175 -165 -160Z" fill="#fff"/>
+   <rect x="-95" y="-130" width="70" height="60" rx="6" fill="${lit?"#ffd77a":"#3d4b6b"}"/><path d="M-60 -130 V-70 M-95 -100 H-25" stroke="#8e5b3e" stroke-width="6"/>
+   <rect x="30" y="-110" width="60" height="110" rx="6" fill="#6b3a2a"/><circle cx="78" cy="-55" r="5" fill="#ffd200"/>
+   <circle cx="60" cy="-140" r="22" fill="#2e8b57" stroke="#1f6b4a" stroke-width="6"/><circle cx="60" cy="-162" r="6" fill="#e74c3c"/></g>`;
+}
+function badge(x,y,s=1){ return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14 0 L-24 40 L0 30 L24 40 L14 0Z" fill="#e74c3c"/><circle r="30" fill="#f6c343" stroke="#d4a017" stroke-width="5"/><path d="M0 -18 l5 11 12 1 -9 8 3 12 -11 -7 -11 7 3 -12 -9 -8 12 -1z" fill="#fff8d6"/></g>`; }
+function sparkle(x,y,r=14,c="#ffe08a"){ return `<path d="M${x} ${y-r} Q${x} ${y} ${x+r} ${y} Q${x} ${y} ${x} ${y+r} Q${x} ${y} ${x-r} ${y} Q${x} ${y} ${x} ${y-r}Z" fill="${c}"/>`; }
+
+// 실내 방 배경
+function room(windowContent){
+  return `<rect width="1000" height="1000" fill="#f3d9b1"/><rect y="0" width="1000" height="20" fill="#e2c093"/>
+   ${[...Array(10)].map((_,i)=>`<rect x="${i*100+46}" y="0" width="8" height="560" fill="#ecd0a5"/>`).join("")}
+   <rect y="560" width="1000" height="440" fill="#b97a4c"/>${[...Array(6)].map((_,i)=>`<rect y="${560+i*70}" width="1000" height="3" fill="#a6693f"/>`).join("")}
+   <rect x="520" y="110" width="380" height="430" rx="16" fill="#8a5a3c"/>
+   <svg x="540" y="130" width="340" height="390" viewBox="0 0 340 390">${windowContent}</svg>
+   <path d="M710 130 V520 M540 325 H880" stroke="#8a5a3c" stroke-width="12"/>
+   <path d="M500 95 Q560 330 520 560 L560 560 Q600 300 560 95Z M920 95 Q860 330 900 560 L860 560 Q820 300 860 95Z" fill="#c0392b"/>
+   <rect x="490" y="85" width="440" height="18" rx="9" fill="#6b4226"/>`;
+}
+const nightWindow = (inner="") => `<rect width="340" height="390" fill="#1b2650"/>${stars(18,260).replace(/cx="(\d+\.?\d*)"/g,(m,v)=>`cx="${v*0.34}"`).replace(/cy="(\d+\.?\d*)"/g,(m,v)=>`cy="${v*0.5}"`)}
+  <circle cx="260" cy="80" r="34" fill="#fff3c4"/><path d="M0 320 Q100 290 200 310 T340 300 V390 H0Z" fill="#eef4fb"/>${pine(70,330,.45)}${pine(290,340,.35)}${snow(25,0,390).replace(/cx="(\d+\.?\d*)"/g,(m,v)=>`cx="${v*0.34}"`).replace(/cy="(\d+\.?\d*)"/g,(m,v)=>`cy="${v*0.39}"`)}${inner}`;
+
+// ===================== 페이지 =====================
+const pages = [];
+const art = svg => `<svg class="art" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">${svg}</svg>`;
+const P = (svg, html) => pages.push(`<div class="page">${art(svg)}${html}</div>`);
+
+// 표지
+P(sky("g0","#0f1838","#4a2c6e")+stars(90)+moon(500,430,150)+
+  `<g transform="translate(500 430) rotate(-8)">${reindeer(130,-30,.38)}${reindeer(230,-50,.38)}<path d="M60 -40 L170 -60 M150 -60 L270 -80" stroke="#ffd200" stroke-width="3"/>${sleigh(-40,0,.42, santa(-20,-60,.42)+kid(-95,-55,.34,"wave"))}</g>`+
+  hill(880,"#e9f1fb")+pine(110,960,.9)+pine(870,970,.95)+kid(500,930,.95,"wave")+snow(60),
+  `<div class="title"><div class="t1">${O.name}의</div><div class="t2">특별한 크리스마스 이브</div></div><div class="byline">${O.year} 크리스마스 · 세상에 단 한 권</div>`);
+
+// 1. 창가
+P(room(nightWindow())+kid(300,730,1.25,"stand")+gift(130,740,90,70,"#3498db")+
+  `<rect x="40" y="560" width="160" height="16" rx="8" fill="#6b4226"/><g transform="translate(120 552)"><circle cx="-26" cy="-62" r="14" fill="#b07a4a"/><circle cx="26" cy="-62" r="14" fill="#b07a4a"/><ellipse cx="0" cy="-20" rx="34" ry="26" fill="#b07a4a"/><circle cx="0" cy="-52" r="26" fill="#c08a5a"/><circle cx="-9" cy="-56" r="3.5" fill="#2b1d16"/><circle cx="9" cy="-56" r="3.5" fill="#2b1d16"/><ellipse cx="0" cy="-45" rx="8" ry="6" fill="#e8c9a8"/></g>`,
+  `<div class="text">크리스마스 이브 밤이었어요.<br>${B(N.neun)} 창밖에 소복소복 내리는 눈을 보며 두 손을 모았어요.<br>“산타 할아버지, 올해는 꼭 ${B(j(O.gift,"을","를"))} 받고 싶어요!”</div>`);
+
+// 2. 루돌프 등장
+P(room(nightWindow(`<g transform="translate(-10 40)">${reindeer(0,330,.9)}</g>`))+kid(300,730,1.25,"wow")+
+  sparkle(610,300,20)+sparkle(850,200,14)+`<text x="560" y="640" font-family="Jua" font-size="60" fill="#c0392b">똑똑!</text>`,
+  `<div class="text">그때, ${B("똑똑!")} 누군가 창문을 두드렸어요.<br>빨간 코가 반짝반짝, 루돌프였어요!<br>“${B(N.voc)}, 산타 할아버지가 너를 찾고 계셔. 같이 가 줄래?”</div>`);
+
+// 3. 하늘 여행
+P(sky("g3","#101a3d","#2f3f7a")+stars(110)+moon(820,170,70)+
+  `<g transform="translate(470 470) rotate(-6)">${reindeer(260,-20,.55)}${reindeer(420,-45,.55)}<path d="M150 -40 L260 -60 M250 -60 L420 -85" stroke="#ffd200" stroke-width="4"/>${sleigh(0,0,.85, santa(10,-60,.75)+kid(-115,-60,.62,"cheer"))}</g>`+
+  hill(860,"#24305e")+[...Array(26)].map(()=>{const x=rnd()*1000,y=830+rnd()*140;return `<rect x="${x}" y="${y}" width="14" height="14" fill="#ffd77a" opacity="${.6+rnd()*.4}"/>`}).join("")+snow(40),
+  `<div class="text">${B(N.neun)} 썰매에 폴짝 올라탔어요.<br>휘이잉— 썰매가 별들 사이로 높이높이 날아올랐어요.<br>저 아래 ${B(O.town)}의 불빛이 반짝반짝 인사했어요.</div>`);
+
+// 4. 선물 공장 (고장)
+P(`<rect width="1000" height="1000" fill="#7a3b2e"/><rect y="0" width="1000" height="640" fill="#f0c987"/>
+  ${[...Array(8)].map((_,i)=>`<path d="M${i*130} 0 L${i*130+65} 50 L${i*130+130} 0" fill="${i%2?"#e74c3c":"#27ae60"}"/>`).join("")}
+  <rect x="330" y="230" width="340" height="300" rx="20" fill="#8e9aaf"/><rect x="360" y="260" width="280" height="120" rx="10" fill="#5d6d7e"/>
+  <circle cx="420" cy="320" r="30" fill="#e74c3c"/><circle cx="500" cy="320" r="30" fill="#7f8c8d"/><circle cx="580" cy="320" r="30" fill="#7f8c8d"/>
+  <path d="M600 230 q20 -60 -10 -100 q40 -10 30 -60 q50 30 20 90 q30 20 0 70" fill="#cfd6df" opacity=".9"/>
+  <text x="440" y="470" font-family="Jua" font-size="44" fill="#fff">고장!</text>
+  <rect x="0" y="560" width="1000" height="40" fill="#4d4d4d"/>${gift(150,560,80,70,"#e74c3c")}${gift(260,560,70,60,"#3498db")}${gift(800,560,90,80,"#9b59b6")}
+  <rect y="600" width="1000" height="400" fill="#c98d5a"/>`+
+  elf(160,710,1.3,"#27ae60")+elf(830,730,1.3,"#16a085")+elf(690,670,1,"#2ecc71")+kid(450,750,1.15,"wow"),
+  `<div class="text">북극의 선물 공장에 도착했어요.<br>그런데 이게 웬일이에요? 선물 기계가 ${B("푸슉—")} 멈춰 버렸지 뭐예요!<br>요정들이 발을 동동 굴렀어요.</div>`);
+
+// 5. 산타와 대화
+P(`<rect width="1000" height="1000" fill="#f6e3c0"/><rect y="640" width="1000" height="360" fill="#b8774a"/>
+  <rect x="80" y="120" width="300" height="380" rx="14" fill="#8a5a3c"/><rect x="100" y="140" width="260" height="340" fill="#1b2650"/>${moon(270,220,40)}
+  <path d="M600 640 V420 Q600 380 640 380 H900 Q940 380 940 420 V640Z" fill="#7a3b2e"/><path d="M640 640 V460 H900 V640" fill="#ff9f43"/><path d="M680 640 q40 -120 90 -60 q30 -80 70 0 q20 30 0 60Z" fill="#ffd77a"/>`+
+  xmasTree(160,750,1.1)+santa(640,750,1.25)+kid(330,750,1.15,"stand")+sparkle(470,520,16)+sparkle(510,470,10),
+  `<div class="text">산타 할아버지가 다정하게 말했어요.<br>“${B(N.voc)}, 올해 네가 ${B(O.deed)} 걸 할아버지는 다 알고 있단다.<br>그 따뜻한 마음이 지금 꼭 필요하구나.”</div>`);
+
+// 6. 기계 고치기
+P(`<rect width="1000" height="1000" fill="#f0c987"/><rect y="600" width="1000" height="400" fill="#c98d5a"/>
+  <rect x="330" y="200" width="340" height="300" rx="20" fill="#8e9aaf"/><rect x="360" y="230" width="280" height="120" rx="10" fill="#5d6d7e"/>
+  <circle cx="420" cy="290" r="30" fill="#2ecc71"/><circle cx="500" cy="290" r="30" fill="#f1c40f"/><circle cx="580" cy="290" r="30" fill="#3498db"/>
+  <circle cx="690" cy="440" r="34" fill="#e74c3c" stroke="#fff" stroke-width="8"/>
+  ${[0,1,2,3,4,5,6,7].map(i=>`<path d="M500 200 L${500+Math.cos(i*0.78)*480} ${200+Math.sin(i*0.78)*480}" stroke="#fff6c4" stroke-width="22" opacity=".35"/>`).join("")}
+  ${gift(200,170,70,60,"#e74c3c")}${gift(820,140,60,55,"#9b59b6")}${gift(120,330,60,50,"#3498db")}${gift(880,330,70,60,"#27ae60")}`+
+  [...Array(10)].map(()=>sparkle(rnd()*1000,rnd()*500,8+rnd()*14)).join("")+
+  elf(150,730,1.2,"#27ae60",true)+elf(860,730,1.2,"#16a085",true)+kid(560,750,1.15,"reach"),
+  `<div class="text">${B(N.neun)} 요정들과 힘을 합쳐 반짝이는 단추를 ${B("꾸욱!")} 눌렀어요.<br>우르릉 쾅쾅— 기계가 다시 돌아가기 시작했어요!<br>선물들이 퐁퐁퐁 튀어나왔어요.</div>`);
+
+// 7. 별 배지
+P(sky("g7","#3b1f4f","#7a3b5e")+stars(60)+[...Array(14)].map(()=>sparkle(rnd()*1000,rnd()*600,8+rnd()*16)).join("")+
+  `<rect y="680" width="1000" height="320" fill="#e9f1fb"/>`+santa(620,750,1.3,"give")+badge(450,620,1.3)+kid(330,750,1.2,"cheer")+elf(870,750,.9,"#27ae60",true),
+  `<div class="text">산타 할아버지가 ${B(N.ege)} 금빛 별 배지를 달아 주었어요.<br>“올해의 반짝반짝 어린이, ${B(O.name)}! 정말 고맙구나.”<br>요정들이 모두 박수를 쳤어요. 짝짝짝!</div>`);
+
+// 8. 귀가
+P(sky("g8","#0f1838","#33295e")+stars(90)+moon(180,160,60)+
+  `<g transform="translate(700 260) rotate(-10)">${reindeer(150,-10,.35)}${sleigh(0,0,.45, santa(10,-60,.42))}</g>`+
+  hill(820,"#eef4fb")+house(500,680,1.4,false)+pine(140,730,.8)+pine(870,730,.9)+snow(70),
+  `<div class="text">썰매를 타고 집에 돌아오니, ${B(O.family)} 모두 새근새근 자고 있었어요.<br>${B(N.do)} 살금살금 침대에 들어가 스르르 꿈나라로 떠났어요.</div>`);
+
+// 9. 아침
+P(`<rect width="1000" height="1000" fill="#fbe7c6"/><rect y="700" width="1000" height="300" fill="#c98d5a"/>
+  <rect x="640" y="110" width="280" height="320" rx="14" fill="#8a5a3c"/><rect x="660" y="130" width="240" height="280" fill="#bfe3ff"/><circle cx="840" cy="200" r="40" fill="#ffe27a"/><path d="M660 360 Q760 330 900 350 V410 H660Z" fill="#fff"/>`+
+  xmasTree(250,730,1.5)+gift(140,750,100,80,"#e74c3c")+gift(360,760,90,70,"#3498db")+
+  `<rect x="420" y="710" width="80" height="54" rx="4" fill="#fff8e7" stroke="#d4a017" stroke-width="3" transform="rotate(-8 460 737)"/>`+
+  kid(660,750,1.3,"cheer", `<g transform="translate(0 -110) scale(.5)">${badge(0,0,1)}</g>`)+[...Array(6)].map(()=>sparkle(500+rnd()*400,450+rnd()*200,10)).join(""),
+  `<div class="text">아침이 밝았어요!<br>트리 아래에는 ${B(j(O.gift,"과","와"))} 작은 편지 한 장이 놓여 있었어요.<br>${B(N.ui||call+"의")} 가슴에는 금빛 별 배지가 반짝이고 있었지요.</div>`);
+
+// 10. 산타의 편지
+P(`<rect width="1000" height="1000" fill="#7a3b2e"/><rect x="70" y="70" width="860" height="860" rx="20" fill="#fff6e0"/>
+  <rect x="90" y="90" width="820" height="820" rx="14" fill="none" stroke="#c0392b" stroke-width="5" stroke-dasharray="18 10"/>`+
+  `<g transform="translate(830 860) scale(.55)">${pine(0,0,1)}</g>`+badge(170,850,1),
+  `<div class="letter"><h2>사랑하는 ${N.ege}</h2>
+   ${O.age}살이 된 올해도 정말 멋지게 자랐구나.<br>
+   네가 ${O.deed} 일을 할아버지는 오래오래 기억할 거야.<br>
+   어젯밤 선물 공장을 구해 준 것처럼, 네 따뜻한 마음은 주변 사람들을 행복하게 만드는 마법이란다.<br>
+   내년 크리스마스에도 꼭 다시 만나자!
+   <div class="sign">북극에서, 산타 할아버지가</div></div>`);
+
+// 11. 마지막
+P(sky("g11","#0f1838","#4a2c6e")+stars(120)+snow(50)+hill(900,"#e9f1fb"),
+  `<div class="endnote"><span class="big">메리 크리스마스!</span>이 책은 ${j(O.from,"이","가")}<br>세상에 하나뿐인 ${O.name}에게 주는<br>${O.year}년 크리스마스 선물입니다.</div>`);
+
+document.getElementById("book").innerHTML = pages.join("");
+document.querySelectorAll(".page").forEach((p,i)=>{ if(i>0&&i<pages.length-1){const d=document.createElement("div");d.className="pno";d.textContent=i;p.appendChild(d);} });
+window.READY = document.fonts.ready.then(()=>true);
+</script>
+</body>
+</html>
