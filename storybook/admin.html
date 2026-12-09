@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>단한권 관리자</title>
+<style>body{font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#333}textarea,input{width:100%;padding:10px;margin:6px 0 14px;font-size:14px;box-sizing:border-box}button{padding:14px 22px;font-size:16px;background:#c0392b;color:#fff;border:0;border-radius:10px;cursor:pointer}small{color:#888}</style></head><body>
+<h2>주문 처리</h2>
+<label>관리자 키 <small>(이 브라우저에 저장됩니다)</small></label><input id="k" type="password">
+<label>주문 코드 <small>(주문 상세의 '주문 코드' 옵션 값을 붙여넣기)</small></label><textarea id="c" rows="4"></textarea>
+<button id="go">워터마크 없는 책 열기</button>
+<p><small>열린 페이지에서 'PDF로 저장' → 대상: PDF로 저장 → 저장된 파일을 톡톡/이메일로 고객에게 전송.</small></p>
+<script>
+const k=document.getElementById('k'); k.value=localStorage.getItem('dhk')||'';
+document.getElementById('go').onclick=()=>{localStorage.setItem('dhk',k.value);const c=document.getElementById('c').value.trim().replace(/^.*#d=/,'').split('&')[0];
+ if(!c)return alert('주문 코드를 입력하세요');window.open('book.html#d='+c+'&k='+encodeURIComponent(k.value),'_blank');};
+</script></body></html>

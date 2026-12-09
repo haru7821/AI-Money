@@ -23,13 +23,27 @@ body{background:#ddd}
 .endnote{position:absolute;top:50%;left:12%;right:12%;transform:translateY(-50%);text-align:center;font-family:Gowun,sans-serif;color:#fff8e7;font-size:18px;line-height:2}
 .endnote .big{font-family:Jua,sans-serif;font-size:30px;color:#ffe08a;display:block;margin-bottom:10px}
 .pno{position:absolute;bottom:2%;left:0;right:0;text-align:center;font:12px Gowun,sans-serif;color:rgba(255,255,255,.7)}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
+.wm span{transform:rotate(-30deg);font:64px Jua,sans-serif;color:rgba(255,255,255,.55);text-shadow:0 0 8px rgba(0,0,0,.35);white-space:nowrap}
+#savebar{position:fixed;top:16px;right:16px;z-index:99;background:#c0392b;color:#fff;border:0;border-radius:999px;padding:14px 22px;font:18px Jua,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+@media print{#savebar{display:none}body{background:#fff}}
+@media screen{body{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0}}
 </style>
 </head>
 <body>
 <div id="book"></div>
 <script>
 // ===================== 주문 데이터 =====================
-const O = window.ORDER || {
+// 주문 데이터: 주문 코드(#d=...)가 있으면 그것을 사용
+const HP = new URLSearchParams(location.hash.slice(1));
+const decode = c => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')), ch=>ch.charCodeAt(0))));
+const LOOKS={hair:["short","long","pigtails","curly"],hairColor:["#2a1d16","#5a3a22","#9a6a3a"],skin:["#f8dcc2","#e8b98e","#a8724a"],outfit:["#4a90d9","#e86a92","#3fa36b","#f2b631","#8e6bd6"]};
+function fromCode(c){ const a=decode(c); if(!Array.isArray(a)) return a; const L=a[7]||"00000";
+  return {name:a[0],age:a[1],gift:a[2],deed:a[3],town:a[4],family:a[5],from:a[6],year:2026,
+    look:{hair:LOOKS.hair[+L[0]],hairColor:LOOKS.hairColor[+L[1]],skin:LOOKS.skin[+L[2]],outfit:LOOKS.outfit[+L[3]],glasses:L[4]==="1"}}; }
+const FROM_CODE = HP.get('d') ? fromCode(HP.get('d')) : null;
+const KEY_HASH = "9009668a65ffd60c2ff3e055581c6541a476690d2c4e86bd644e11d3f486195a";
+const O = window.ORDER || FROM_CODE || {
   name:"서준", age:6, gift:"공룡 로봇", deed:"동생에게 장난감을 양보한", town:"우리 동네",
   family:"엄마랑 아빠", from:"엄마 아빠", year:2026,
   look:{skin:"#f5d0b0", hair:"short", hairColor:"#3b2a20", outfit:"#4a90d9", glasses:false}
@@ -266,7 +280,12 @@ P(sky("g11","#0f1838","#4a2c6e")+stars(120)+snow(50)+hill(900,"#e9f1fb"),
 
 document.getElementById("book").innerHTML = pages.join("");
 document.querySelectorAll(".page").forEach((p,i)=>{ if(i>0&&i<pages.length-1){const d=document.createElement("div");d.className="pno";d.textContent=i;p.appendChild(d);} });
-window.READY = document.fonts.ready.then(()=>true);
+async function unlocked(){ const k=HP.get('k'); if(window.ORDER) return true; if(!k||!crypto.subtle) return false;
+  const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)); return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')===KEY_HASH; }
+window.READY = Promise.all([document.fonts.ready, unlocked()]).then(([_,ok])=>{
+  if(!ok){ document.querySelectorAll('.page').forEach(p=>{const w=document.createElement('div');w.className='wm';w.innerHTML='<span>단한권 미리보기</span>';p.appendChild(w);}); }
+  else if(!window.ORDER){ const b=document.createElement('button'); b.id='savebar'; b.textContent='PDF로 저장 (인쇄 → PDF로 저장)'; b.onclick=()=>window.print(); document.body.appendChild(b); document.title=O.name+'_크리스마스동화'; }
+  return true; });
 </script>
 </body>
 </html>
