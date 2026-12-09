@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- =========================================================
+  EDIT ME: everything you need to change is marked "EDIT".
+  1) Colors  -> :root variables below
+  2) Text    -> search for the section comments
+  3) Photo   -> replace .hero-art with <img src="your-photo.jpg">
+  Deploy free: drag this folder onto app.netlify.com/drop
+========================================================== -->
+<title>Brightpath Tutoring | Math &amp; science tutoring that sticks</title>
+<meta name="description" content="Personal math and science tutoring for grades 6–12. We find the gap, fix the foundation, and build confidence that shows up on test day.">
+<style>
+/* EDIT: brand colors */
+:root{--ink:#10243e;--bg:#f6f9fc;--accent:#1f7aec;--soft:#dfeafa;--muted:#5a6b82;--dark:#10243e;--dark-sub:#a9b8cc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:20px}.logo span{color:var(--accent)}
+nav a{margin-left:24px;font-size:15px;color:var(--muted)}nav a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 26px;border-radius:999px;font-weight:700;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero{padding:96px 0 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.12;letter-spacing:-.03em;margin:14px 0 20px}
+.lead{font-size:18px;color:var(--muted);margin-bottom:32px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{aspect-ratio:1;border-radius:32px;background:linear-gradient(160deg,#7fb6ff,#1f7aec 55%,#0b3c80);position:relative;overflow:hidden;box-shadow:0 30px 60px -24px color-mix(in srgb,var(--accent) 60%,transparent)}
+.hero-art::after{content:"A+";position:absolute;right:24px;bottom:16px;font-size:64px;font-weight:900;color:rgba(255,255,255,.88);letter-spacing:-.04em}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:32px}
+.badges{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap}.badges b{display:block;font-size:26px;color:var(--accent)}.badges small{color:var(--muted)}
+section{padding:80px 0}h2{font-size:32px;letter-spacing:-.02em;margin-bottom:12px}.sub{color:var(--muted);margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:28px}
+.tag{display:inline-block;font-size:12px;background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.card h3{font-size:20px;margin-bottom:6px}.card p{color:var(--muted);font-size:15px;margin-bottom:16px}.price{font-weight:800;font-size:18px}
+.dark{background:var(--dark);color:#fff}.dark .sub{color:var(--dark-sub)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.steps div{border-top:2px solid var(--accent);padding-top:18px}
+.steps div::before{counter-increment:s;content:"0" counter(s);font-weight:900;color:var(--accent);font-size:14px}
+.steps h4{font-size:18px;margin:6px 0}.steps p{color:var(--dark-sub);font-size:14px}
+.quote p{color:var(--ink)!important;font-size:16px}.who{color:var(--muted);font-size:14px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+dt{font-weight:700;margin-top:16px}dd{color:var(--muted)}
+.map{aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--soft)}.map iframe{width:100%;height:100%;border:0}
+.final{background:var(--accent);color:#fff;border-radius:28px;padding:56px;text-align:center}
+.final .btn{background:#fff;color:var(--accent);margin-top:24px}
+footer{padding:40px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:820px){.hero,.visit{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}nav{display:none}.hero{padding-top:56px}.final{padding:40px 24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#">Brightpath<span>.</span></a>
+<nav><a href="#offer">Programs</a><a href="#process">Method</a><a href="#visit">Visit</a></nav>
+<a class="btn" href="#book" style="padding:10px 20px;font-size:14px">Free trial</a></div></header>
+<main>
+<!-- EDIT: hero -->
+<div class="wrap hero"><div>
+<div class="eyebrow">1:1 and small-group tutoring</div><h1>From 'I don't get it'<br>to 'let me explain'</h1><p class="lead">Personal math and science tutoring for grades 6–12. We find the gap, fix the foundation, and build confidence that shows up on test day.</p>
+<div class="cta"><a class="btn" href="#book">Book a free trial lesson</a><a class="btn ghost" href="#offer">See programs</a></div>
+<div class="badges"><div><b>92%</b><small>Grade improvement</small></div><div><b>1:4</b><small>Max group size</small></div><div><b>8 yrs</b><small>Teaching</small></div></div></div>
+<div class="hero-art" role="img" aria-label="Brightpath Tutoring"></div><!-- swap for <img src="photo.jpg" alt=""> --></div>
+<!-- EDIT: offer / menu / services -->
+<section id="offer"><div class="wrap"><h2>Programs</h2><p class="sub">Every program starts with a free diagnostic session.</p><div class="grid"><div class="card"><span class="tag">Most popular</span><h3>1:1 Tutoring</h3><p>Fully personalized lessons at your child&#x27;s pace.</p><div class="price">$60 / hour</div></div><div class="card"><span class="tag">Small group</span><h3>Group of 4</h3><p>Peer learning with individual attention.</p><div class="price">$35 / hour</div></div><div class="card"><span class="tag">Seasonal</span><h3>Exam Bootcamp</h3><p>Intensive 4-week prep before finals.</p><div class="price">$420</div></div></div></div></section>
+<!-- EDIT: process -->
+<section class="dark" id="process"><div class="wrap"><h2>Our method</h2><p class="sub">Results come from structure, not cramming.</p><div class="steps"><div><h4>Diagnose</h4><p>Find exactly where understanding breaks.</p></div><div><h4>Rebuild</h4><p>Fill gaps from the foundation up.</p></div><div><h4>Practice</h4><p>Targeted problems, not endless worksheets.</p></div><div><h4>Report</h4><p>Monthly progress notes for parents.</p></div></div></div></section>
+<!-- EDIT: testimonials -->
+<section><div class="wrap"><h2>What people say</h2><p class="sub">Replace with real reviews from your customers.</p><div class="grid"><div class="card quote"><p>“My son went from a C to an A- in one semester.”</p><div class="who">— Parent, grade 9</div></div><div class="card quote"><p>“I actually like math now. Weird.”</p><div class="who">— Student, grade 11</div></div><div class="card quote"><p>“The monthly reports are so helpful.”</p><div class="who">— Parent, grade 7</div></div></div></div></section>
+<!-- EDIT: visit / contact -->
+<section id="visit"><div class="wrap visit"><div><h2>Location &amp; contact</h2><dl><dt>Hours</dt><dd>Mon–Fri 15:00–21:00 · Sat 10:00–16:00</dd><dt>Address</dt><dd>123 Main Street, Your City</dd><dt>Contact</dt><dd>hello@yourbusiness.com · (555) 123-4567</dd></dl></div>
+<div class="map"><!-- Paste a Google Maps embed <iframe> here --></div></div></section>
+<section id="book"><div class="wrap"><div class="final"><h2>Start with a free lesson</h2><p>No commitment. We&#x27;ll show you exactly where your child stands.</p><a class="btn" href="mailto:hello@yourbusiness.com">Book free trial</a></div></div></section>
+</main><footer>© Brightpath Tutoring. All rights reserved.</footer>
+</body></html>

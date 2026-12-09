@@ -1,0 +1,557 @@
+{
+ "bakery-cafe": {
+  "name": "Hearth & Crumb",
+  "logo": "Hearth",
+  "tagline": "Sourdough baked fresh at 7am",
+  "ink": "#2b2118",
+  "bg": "#fbf6ee",
+  "accent": "#b5651d",
+  "soft": "#efe4d2",
+  "muted": "#7a6a5a",
+  "dark": "#2b2118",
+  "darksub": "#cdbfae",
+  "art": "radial-gradient(circle at 30% 30%,#e9b97a,#b5651d 60%,#7a3e10)",
+  "artword": "48h",
+  "nav1": "Menu",
+  "nav2": "Our craft",
+  "cta_short": "Pre-order",
+  "eyebrow": "Natural sourdough bakery",
+  "h1": "Bread that waited<br>48 hours for you",
+  "lead": "Wild-yeast sourdough, no additives, baked in small batches every morning. Pre-order tonight, pick up warm tomorrow.",
+  "cta": "Pre-order today's bread",
+  "cta2": "See the menu",
+  "badges": [
+   [
+    "48h",
+    "Cold fermentation"
+   ],
+   [
+    "0",
+    "Additives"
+   ],
+   [
+    "7:00",
+    "Open daily"
+   ]
+  ],
+  "offer_h": "Today's favorites",
+  "offer_sub": "Most loaves sell out by 11am. Pre-orders are set aside for you.",
+  "cards": [
+   [
+    "Best seller",
+    "Signature Country Loaf",
+    "30% whole wheat, crackly crust, open crumb.",
+    "$9"
+   ],
+   [
+    "Morning only",
+    "Fig & Walnut",
+    "Loaded with figs and toasted walnuts.",
+    "$11"
+   ],
+   [
+    "Vegan",
+    "Olive Ciabatta",
+    "Olive oil rich, no butter, milk or eggs.",
+    "$6"
+   ]
+  ],
+  "proc_h": "We don't rush",
+  "proc_sub": "Every loaf takes two days.",
+  "steps": [
+   [
+    "Feed the starter",
+    "Every night, flour and water wake it up."
+   ],
+   [
+    "Mix & fold",
+    "Four hours of hand folding."
+   ],
+   [
+    "Cold proof",
+    "36 hours at 4°C for deep flavor."
+   ],
+   [
+    "Dawn bake",
+    "Stone oven at 4am."
+   ]
+  ],
+  "quotes": [
+   [
+    "The only bread that doesn't leave me bloated.",
+    "Neighborhood regular"
+   ],
+   [
+    "Pre-order, grab it on the way to work. Perfect.",
+    "Morning commuter"
+   ],
+   [
+    "Go before 11 or the fig loaf is gone.",
+    "Weekend visitor"
+   ]
+  ],
+  "visit_h": "Visit us",
+  "info": [
+   [
+    "Hours",
+    "Tue–Sun 7:00–18:00 · Closed Mondays"
+   ],
+   [
+    "Address",
+    "123 Main Street, Your City"
+   ],
+   [
+    "Contact",
+    "hello@yourbusiness.com · (555) 123-4567"
+   ]
+  ],
+  "final_h": "Tomorrow's bread, reserved tonight",
+  "final_p": "Order by 8pm and we'll have it ready at your chosen time.",
+  "final_link": "mailto:hello@yourbusiness.com",
+  "final_btn": "Pre-order now"
+ },
+ "hair-salon": {
+  "name": "Studio Lumen",
+  "logo": "Lumen",
+  "tagline": "Modern cuts & color",
+  "ink": "#1d1b22",
+  "bg": "#faf8fb",
+  "accent": "#8a4fff",
+  "soft": "#ece6f7",
+  "muted": "#6e6880",
+  "dark": "#1d1b22",
+  "darksub": "#b9b2c9",
+  "art": "linear-gradient(135deg,#c9a7ff,#8a4fff 55%,#3c1f7a)",
+  "artword": "cut.",
+  "nav1": "Services",
+  "nav2": "How it works",
+  "cta_short": "Book",
+  "eyebrow": "Hair studio · by appointment",
+  "h1": "Hair that still looks<br>good on day 30",
+  "lead": "Precision cuts designed to grow out beautifully, and color that's gentle on your hair. One stylist, one client, no rush.",
+  "cta": "Book an appointment",
+  "cta2": "View services",
+  "badges": [
+   [
+    "1:1",
+    "Private chair"
+   ],
+   [
+    "4.9★",
+    "Client rating"
+   ],
+   [
+    "30d",
+    "Free touch-up"
+   ]
+  ],
+  "offer_h": "Services",
+  "offer_sub": "All services include consultation, wash and styling.",
+  "cards": [
+   [
+    "Most booked",
+    "Signature Cut",
+    "Consultation, cut and blow-dry tailored to your face shape.",
+    "from $65"
+   ],
+   [
+    "Color",
+    "Soft Balayage",
+    "Hand-painted, low-maintenance color that grows out naturally.",
+    "from $180"
+   ],
+   [
+    "Treatment",
+    "Gloss & Repair",
+    "Bond-building treatment for shine and strength.",
+    "$75"
+   ]
+  ],
+  "proc_h": "Your visit",
+  "proc_sub": "Unhurried, from start to finish.",
+  "steps": [
+   [
+    "Consult",
+    "We talk about your routine, not just the look."
+   ],
+   [
+    "Plan",
+    "Honest advice on what will work for your hair."
+   ],
+   [
+    "Create",
+    "Cut and color with full attention."
+   ],
+   [
+    "Aftercare",
+    "Product tips and a free 30-day touch-up."
+   ]
+  ],
+  "quotes": [
+   [
+    "First haircut that grew out well. Ever.",
+    "Client since 2023"
+   ],
+   [
+    "She listened, then did exactly what I wanted.",
+    "New client"
+   ],
+   [
+    "Balayage still looks great after 4 months.",
+    "Color client"
+   ]
+  ],
+  "visit_h": "Find the studio",
+  "info": [
+   [
+    "Hours",
+    "Wed–Sun 10:00–19:00 · By appointment"
+   ],
+   [
+    "Address",
+    "123 Main Street, Your City"
+   ],
+   [
+    "Contact",
+    "hello@yourbusiness.com · (555) 123-4567"
+   ]
+  ],
+  "final_h": "Ready for a change?",
+  "final_p": "Appointments open two weeks ahead. Weekend slots fill quickly.",
+  "final_link": "mailto:hello@yourbusiness.com",
+  "final_btn": "Book your chair"
+ },
+ "tutoring": {
+  "name": "Brightpath Tutoring",
+  "logo": "Brightpath",
+  "tagline": "Math & science tutoring that sticks",
+  "ink": "#10243e",
+  "bg": "#f6f9fc",
+  "accent": "#1f7aec",
+  "soft": "#dfeafa",
+  "muted": "#5a6b82",
+  "dark": "#10243e",
+  "darksub": "#a9b8cc",
+  "art": "linear-gradient(160deg,#7fb6ff,#1f7aec 55%,#0b3c80)",
+  "artword": "A+",
+  "nav1": "Programs",
+  "nav2": "Method",
+  "cta_short": "Free trial",
+  "eyebrow": "1:1 and small-group tutoring",
+  "h1": "From 'I don't get it'<br>to 'let me explain'",
+  "lead": "Personal math and science tutoring for grades 6–12. We find the gap, fix the foundation, and build confidence that shows up on test day.",
+  "cta": "Book a free trial lesson",
+  "cta2": "See programs",
+  "badges": [
+   [
+    "92%",
+    "Grade improvement"
+   ],
+   [
+    "1:4",
+    "Max group size"
+   ],
+   [
+    "8 yrs",
+    "Teaching"
+   ]
+  ],
+  "offer_h": "Programs",
+  "offer_sub": "Every program starts with a free diagnostic session.",
+  "cards": [
+   [
+    "Most popular",
+    "1:1 Tutoring",
+    "Fully personalized lessons at your child's pace.",
+    "$60 / hour"
+   ],
+   [
+    "Small group",
+    "Group of 4",
+    "Peer learning with individual attention.",
+    "$35 / hour"
+   ],
+   [
+    "Seasonal",
+    "Exam Bootcamp",
+    "Intensive 4-week prep before finals.",
+    "$420"
+   ]
+  ],
+  "proc_h": "Our method",
+  "proc_sub": "Results come from structure, not cramming.",
+  "steps": [
+   [
+    "Diagnose",
+    "Find exactly where understanding breaks."
+   ],
+   [
+    "Rebuild",
+    "Fill gaps from the foundation up."
+   ],
+   [
+    "Practice",
+    "Targeted problems, not endless worksheets."
+   ],
+   [
+    "Report",
+    "Monthly progress notes for parents."
+   ]
+  ],
+  "quotes": [
+   [
+    "My son went from a C to an A- in one semester.",
+    "Parent, grade 9"
+   ],
+   [
+    "I actually like math now. Weird.",
+    "Student, grade 11"
+   ],
+   [
+    "The monthly reports are so helpful.",
+    "Parent, grade 7"
+   ]
+  ],
+  "visit_h": "Location & contact",
+  "info": [
+   [
+    "Hours",
+    "Mon–Fri 15:00–21:00 · Sat 10:00–16:00"
+   ],
+   [
+    "Address",
+    "123 Main Street, Your City"
+   ],
+   [
+    "Contact",
+    "hello@yourbusiness.com · (555) 123-4567"
+   ]
+  ],
+  "final_h": "Start with a free lesson",
+  "final_p": "No commitment. We'll show you exactly where your child stands.",
+  "final_link": "mailto:hello@yourbusiness.com",
+  "final_btn": "Book free trial"
+ },
+ "fitness-studio": {
+  "name": "Forge Fitness",
+  "logo": "Forge",
+  "tagline": "Small-group strength training",
+  "ink": "#111111",
+  "bg": "#f7f7f5",
+  "accent": "#e4572e",
+  "soft": "#ece9e4",
+  "muted": "#666666",
+  "dark": "#111111",
+  "darksub": "#aaaaaa",
+  "art": "linear-gradient(145deg,#ff9a76,#e4572e 50%,#7a1f0a)",
+  "artword": "PR",
+  "nav1": "Memberships",
+  "nav2": "Program",
+  "cta_short": "Try free",
+  "eyebrow": "Strength training studio",
+  "h1": "Get strong.<br>Stay consistent.",
+  "lead": "Coached small-group strength sessions for busy adults. 45 minutes, a real plan, and a coach who knows your name.",
+  "cta": "Claim your free week",
+  "cta2": "See memberships",
+  "badges": [
+   [
+    "45min",
+    "Sessions"
+   ],
+   [
+    "6",
+    "People max"
+   ],
+   [
+    "12wk",
+    "Progress plan"
+   ]
+  ],
+  "offer_h": "Memberships",
+  "offer_sub": "Every membership includes an onboarding assessment.",
+  "cards": [
+   [
+    "Starter",
+    "2x per week",
+    "Perfect for building the habit.",
+    "$129 / mo"
+   ],
+   [
+    "Most popular",
+    "Unlimited",
+    "Train as often as you like.",
+    "$189 / mo"
+   ],
+   [
+    "Personal",
+    "1:1 Coaching",
+    "Fully individual program.",
+    "$75 / session"
+   ]
+  ],
+  "proc_h": "How it works",
+  "proc_sub": "A plan that adapts to you.",
+  "steps": [
+   [
+    "Assess",
+    "Movement screen and goal setting."
+   ],
+   [
+    "Plan",
+    "A 12-week progressive program."
+   ],
+   [
+    "Train",
+    "Coached sessions in groups of 6."
+   ],
+   [
+    "Track",
+    "Monthly check-ins on strength and habits."
+   ]
+  ],
+  "quotes": [
+   [
+    "First gym I've stuck with for over a year.",
+    "Member since 2024"
+   ],
+   [
+    "Deadlifting my bodyweight at 52.",
+    "Member"
+   ],
+   [
+    "Coaches actually correct your form.",
+    "New member"
+   ]
+  ],
+  "visit_h": "Studio",
+  "info": [
+   [
+    "Hours",
+    "Mon–Fri 6:00–21:00 · Sat 8:00–13:00"
+   ],
+   [
+    "Address",
+    "123 Main Street, Your City"
+   ],
+   [
+    "Contact",
+    "hello@yourbusiness.com · (555) 123-4567"
+   ]
+  ],
+  "final_h": "Your first week is free",
+  "final_p": "Come try three sessions. No contract, no pressure.",
+  "final_link": "mailto:hello@yourbusiness.com",
+  "final_btn": "Start free week"
+ },
+ "freelancer": {
+  "name": "Mina Park Design",
+  "logo": "Mina Park",
+  "tagline": "Brand & web design for small businesses",
+  "ink": "#16211c",
+  "bg": "#f5f8f6",
+  "accent": "#1f9d74",
+  "soft": "#dcefe7",
+  "muted": "#5f6f68",
+  "dark": "#16211c",
+  "darksub": "#a8bdb4",
+  "art": "linear-gradient(140deg,#8fe3c4,#1f9d74 55%,#0c4a36)",
+  "artword": "hi.",
+  "nav1": "Services",
+  "nav2": "Process",
+  "cta_short": "Get a quote",
+  "eyebrow": "Independent designer",
+  "h1": "Design that makes<br>small brands look big",
+  "lead": "Logos, brand kits and websites for founders who want to look professional without agency prices. Clear scope, fixed pricing, fast delivery.",
+  "cta": "Start a project",
+  "cta2": "See packages",
+  "badges": [
+   [
+    "60+",
+    "Projects"
+   ],
+   [
+    "2 wks",
+    "Avg. delivery"
+   ],
+   [
+    "100%",
+    "Fixed pricing"
+   ]
+  ],
+  "offer_h": "Packages",
+  "offer_sub": "Fixed price. No surprises.",
+  "cards": [
+   [
+    "Starter",
+    "Logo & Identity",
+    "Logo, color palette and type system.",
+    "$900"
+   ],
+   [
+    "Most popular",
+    "Brand + Website",
+    "Identity plus a one-page website.",
+    "$2,400"
+   ],
+   [
+    "Ongoing",
+    "Design Retainer",
+    "Monthly design support.",
+    "$800 / mo"
+   ]
+  ],
+  "proc_h": "Process",
+  "proc_sub": "Four steps, two weeks.",
+  "steps": [
+   [
+    "Discovery",
+    "A 30-minute call about your goals."
+   ],
+   [
+    "Concepts",
+    "Two directions to choose from."
+   ],
+   [
+    "Refine",
+    "Two rounds of revisions."
+   ],
+   [
+    "Deliver",
+    "All files, ready to use."
+   ]
+  ],
+  "quotes": [
+   [
+    "Our sales calls changed after the rebrand.",
+    "Founder, coffee roaster"
+   ],
+   [
+    "Fast, clear, and genuinely talented.",
+    "Owner, yoga studio"
+   ],
+   [
+    "Worth every cent.",
+    "Co-founder, SaaS"
+   ]
+  ],
+  "visit_h": "Contact",
+  "info": [
+   [
+    "Availability",
+    "Booking projects for next month"
+   ],
+   [
+    "Based in",
+    "Your City · working worldwide"
+   ],
+   [
+    "Email",
+    "hello@yourname.com"
+   ]
+  ],
+  "final_h": "Let's make something good",
+  "final_p": "Tell me about your project and I'll reply within one business day.",
+  "final_link": "mailto:hello@yourname.com",
+  "final_btn": "Get a quote"
+ }
+}

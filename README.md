@@ -1,11 +1,12 @@
 # AI-Money
 
-한 달 안에 첫 매출을 목표로 하는 디지털 상품 프로젝트.
+현재 채널: **Gumroad** (해외 판매, 개인 가능, 사업자등록 불필요)
 
-- `IDEAS.md` — 검토한 수익화 아이디어와 추천 실행 순서
-- `product/2027_스마트가계부.xlsx` — 첫 판매 상품 (엑셀/구글시트 호환)
-- `scripts/build_budget.py` — 상품 생성 스크립트 (`python3 scripts/build_budget.py`)
-- `listing/` — 판매 페이지 문구
-
-## 사용자님이 해야 하는 단 한 가지
-판매자 계정 개설(본인인증·정산계좌). 법적으로 본인만 가능합니다. 나머지는 이 저장소에 준비됩니다.
+| 경로 | 내용 |
+|---|---|
+| `GUMROAD_SETUP.md` | 사용자님이 할 일 (최초 1회 약 20분) |
+| `product/gumroad/` | 판매 파일: 유료 키트 zip, 무료 미끼 zip, 커버, 미리보기 |
+| `listing/gumroad.md` | 상품명·설명·가격·태그 (복사해서 붙여넣기) |
+| `scripts/build_templates.py` + `templates.json` | 템플릿 생성기 (업종 추가 = JSON 항목 추가) |
+| `IDEAS.md`, `PLAN.md` | 검토한 아이디어 / 크몽 계획 (보류) |
+| `kmong/`, `portfolio/`, `product/2027_스마트가계부.xlsx` | 이전 방향 산출물 (보류) |
