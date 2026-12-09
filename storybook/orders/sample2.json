@@ -1,2 +1,1 @@
-{"name":"하윤","age":5,"gift":"토끼 인형","deed":"할머니께 매일 안부 전화를 드린","town":"부산","family":"엄마, 아빠, 오빠","from":"사랑하는 할머니","year":2026,
- "look":{"skin":"#f2c9a0","hair":"pigtails","hairColor":"#5a3a22","outfit":"#e86a92","glasses":true}}
+{"name": "하윤", "age": 5, "gift": "토끼 인형", "deed": "할머니께 매일 안부 전화를 드린", "town": "부산", "family": "엄마, 아빠, 오빠", "from": "사랑하는 할머니", "year": 2026, "look": {"skin": "#e0aa80", "hair": "pigtails", "hairColor": "#5a3a22", "outfit": "#e86a92", "glasses": true, "freckles": true}, "msg": "하윤아, 할머니는 하윤이가 웃을 때 제일 행복해.\n메리 크리스마스!"}

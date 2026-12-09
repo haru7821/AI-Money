@@ -11,12 +11,12 @@
 body{background:#ddd}
 .page{width:210mm;height:210mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
 .page svg.art{position:absolute;inset:0;width:100%;height:100%}
-.text{position:absolute;left:7%;right:7%;bottom:5.5%;background:rgba(255,253,246,.93);border-radius:22px;padding:18px 26px;font-family:Gowun,sans-serif;font-size:17.5px;line-height:1.75;color:#3a2e2a;box-shadow:0 6px 20px rgba(0,0,0,.18);word-break:keep-all}
+.text{position:absolute;left:7%;right:7%;bottom:5.5%;background:rgba(255,250,240,.94);border:1.5px solid rgba(150,100,50,.22);border-radius:26px;padding:18px 28px;font-family:Gowun,sans-serif;font-size:17.5px;line-height:1.75;color:#3a2e2a;box-shadow:0 6px 20px rgba(0,0,0,.18);word-break:keep-all}
 .text b{font-family:Jua,sans-serif;font-weight:400;color:#c0392b}
 .title{position:absolute;top:8%;left:0;right:0;text-align:center;font-family:Jua,sans-serif;color:#fff8e7;text-shadow:0 4px 0 #8e2b20,0 8px 18px rgba(0,0,0,.4)}
 .title .t1{font-size:50px;line-height:1.15}
 .title .t2{font-size:34px;margin-top:6px;color:#ffe08a}
-.byline{position:absolute;bottom:3%;left:0;right:0;text-align:center;font-family:Gowun,sans-serif;color:#5a4a6a;font-size:14px;letter-spacing:.1em}
+.byline{position:absolute;bottom:7.6%;left:0;right:0;text-align:center;font-family:Gowun,sans-serif;color:#5a4a6a;font-size:14px;letter-spacing:.1em}
 .letter{position:absolute;inset:11% 12%;font-family:Gowun,sans-serif;color:#4a3426;font-size:19.5px;line-height:2;word-break:keep-all}
 .letter h2{font-family:Jua,sans-serif;font-weight:400;font-size:26px;color:#a23b2a;margin-bottom:14px}
 .letter .sign{text-align:right;margin-top:18px;font-family:Jua,sans-serif;font-size:20px;color:#a23b2a}
@@ -32,6 +32,16 @@ body{background:#ddd}
 #savebar{position:fixed;top:16px;right:16px;z-index:99;background:#c0392b;color:#fff;border:0;border-radius:999px;padding:14px 22px;font:18px Jua,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 @media print{#savebar{display:none}body{background:#fff}}
 @media screen{body{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px 0}}
+.text.sky{top:5%;bottom:auto;background:none;border:0;box-shadow:none;color:#fff8ea;text-align:center;font-size:19px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+.text.sky b{color:#ffe08a}
+.lbl{position:absolute;font-family:Jua,sans-serif;white-space:nowrap;line-height:1}
+.title .t1{font-size:68px;color:#ffd66b;text-shadow:0 3px 0 #8a4b12,0 6px 0 #5e2f0a,0 10px 24px rgba(0,0,0,.5)}
+.title .t1 small{font-size:40px}
+.ribbontext{position:absolute;top:23.4%;left:0;right:0;transform:translateY(-50%);text-align:center;font:30px Jua,sans-serif;color:#fff8ea;text-shadow:0 2px 0 #7a1a14}
+.ded{position:absolute;inset:15% 14%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#4a3426;word-break:keep-all}
+.ded h2{font:400 44px Jua,sans-serif;color:#a23b2a;margin-bottom:22px}
+.ded .m{font:25px/2 Gowun,sans-serif;white-space:pre-line}
+.ded .f{font:27px Jua,sans-serif;color:#a23b2a;margin-top:22px}
 </style>
 </head>
 <body>
@@ -42,10 +52,10 @@ body{background:#ddd}
 // 주문 데이터: 주문 코드(#d=...)가 있으면 그것을 사용
 const HP = new URLSearchParams(location.hash.slice(1));
 const decode = c => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')), ch=>ch.charCodeAt(0))));
-const LOOKS={hair:["short","long","pigtails","curly"],hairColor:["#2a1d16","#5a3a22","#9a6a3a"],skin:["#f8dcc2","#e8b98e","#a8724a"],outfit:["#4a90d9","#e86a92","#3fa36b","#f2b631","#8e6bd6"]};
+const LOOKS={hair:["short","long","pigtails","curly"],hairColor:["#2a1d16","#5a3a22","#9a6a3a"],skin:["#f8dcc2","#f0c8a0","#e0aa80","#b98058","#8a5a3a"],outfit:["#4a90d9","#e86a92","#3fa36b","#f2b631","#8e6bd6"]};
 function fromCode(c){ const a=decode(c); if(!Array.isArray(a)) return a; const L=a[7]||"00000";
   return {name:a[0],age:a[1],gift:a[2],deed:a[3],town:a[4],family:a[5],from:a[6],msg:a[8]||"",year:2026,
-    look:{hair:LOOKS.hair[+L[0]],hairColor:LOOKS.hairColor[+L[1]],skin:LOOKS.skin[+L[2]],outfit:LOOKS.outfit[+L[3]],glasses:L[4]==="1"}}; }
+    look:{hair:LOOKS.hair[+L[0]],hairColor:LOOKS.hairColor[+L[1]],skin:LOOKS.skin[+L[2]],outfit:LOOKS.outfit[+L[3]],glasses:L[4]==="1",freckles:L[5]==="1"}}; }
 const esc=v=>typeof v==="string"?v.replace(/[<>&"']/g,ch=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"})[ch]):v;
 function clean(o){ for(const k in o) if(k!=="look") o[k]=esc(o[k]); return o; }
 const FROM_CODE = HP.get('d') ? clean(fromCode(HP.get('d'))) : null;
@@ -104,8 +114,11 @@ function kid(x,y,s=1,pose="stand",extra=""){
   const armR = pose==="cheer" ? `<path d="M40 -125 Q80 -170 78 -215" stroke="${oc}" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="78" cy="-218" r="15" fill="${sk}"/>`
              : pose==="reach" ? `<path d="M40 -125 Q85 -120 110 -135" stroke="${oc}" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="114" cy="-137" r="15" fill="${sk}"/>`
                               : `<path d="M42 -125 Q62 -90 58 -55" stroke="${oc}" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="58" cy="-50" r="15" fill="${sk}"/>`;
-  const face = pose==="back" ? "" : `<ellipse cx="-22" cy="-222" rx="7" ry="9" fill="#2b1d16"/><ellipse cx="22" cy="-222" rx="7" ry="9" fill="#2b1d16"/>
-     <circle cx="-19" cy="-226" r="2.5" fill="#fff"/><circle cx="25" cy="-226" r="2.5" fill="#fff"/>
+  const face = pose==="back" ? "" : `<path d="M-34 -246 Q-23 -254 -11 -247 M11 -247 Q23 -254 34 -246" stroke="${shade(hc,10)}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+     <ellipse cx="-22" cy="-222" rx="8.5" ry="11" fill="#2b1d16"/><ellipse cx="22" cy="-222" rx="8.5" ry="11" fill="#2b1d16"/>
+     <circle cx="-19" cy="-227" r="3.2" fill="#fff"/><circle cx="25" cy="-227" r="3.2" fill="#fff"/><circle cx="-24" cy="-216" r="1.6" fill="#fff" opacity=".8"/><circle cx="20" cy="-216" r="1.6" fill="#fff" opacity=".8"/>
+     <path d="M-4 -207 Q0 -203 4 -207" stroke="${shade(sk,-70)}" stroke-width="3" fill="none" stroke-linecap="round"/>
+     ${L.freckles?[[-40,-208],[-33,-212],[-35,-203],[40,-208],[33,-212],[35,-203]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.2" fill="${shade(sk,-80)}" opacity=".7"/>`).join(""):""}
      <circle cx="-38" cy="-200" r="10" fill="#ff9aa2" opacity=".6"/><circle cx="38" cy="-200" r="10" fill="#ff9aa2" opacity=".6"/>
      ${pose==="wow"?`<ellipse cx="0" cy="-192" rx="9" ry="11" fill="#7a2e2e"/>`:`<path d="M-14 -198 Q0 -184 14 -198" stroke="#7a2e2e" stroke-width="5" fill="none" stroke-linecap="round"/>`}
      ${L.glasses?`<g fill="none" stroke="#333" stroke-width="4"><circle cx="-22" cy="-222" r="17"/><circle cx="22" cy="-222" r="17"/><path d="M-5 -224 H5"/></g>`:""}`;
@@ -114,12 +127,18 @@ function kid(x,y,s=1,pose="stand",extra=""){
     <rect x="-34" y="-70" width="28" height="70" rx="12" fill="${shade(oc,-40)}"/><rect x="6" y="-70" width="28" height="70" rx="12" fill="${shade(oc,-40)}"/>
     <ellipse cx="-20" cy="-2" rx="22" ry="11" fill="#5a3b2a"/><ellipse cx="20" cy="-2" rx="22" ry="11" fill="#5a3b2a"/>
     ${back}${armL}${armR}
-    <path d="M-48 -150 Q-52 -60 -44 -55 L44 -55 Q52 -60 48 -150 Q0 -170 -48 -150Z" fill="${oc}"/>
+    <path d="M-48 -150 Q-52 -60 -44 -55 L44 -55 Q52 -60 48 -150 Q0 -170 -48 -150Z" fill="${oc}" stroke="${shade(oc,-70)}" stroke-opacity=".35" stroke-width="3"/>
+    <path d="M-48 -150 Q-52 -60 -44 -55 L44 -55 Q52 -60 48 -150 Q0 -170 -48 -150Z" fill="url(#clothG)"/>
+    <path d="M-44 -60 H44" stroke="${shade(oc,-35)}" stroke-width="8" opacity=".6"/>
     <path d="M-20 -150 Q0 -138 20 -150" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>
     <circle cx="0" cy="-118" r="5" fill="#fff" opacity=".8"/><circle cx="0" cy="-94" r="5" fill="#fff" opacity=".8"/>
-    <circle cx="0" cy="-222" r="64" fill="${sk}"/>
-    <circle cx="-63" cy="-218" r="12" fill="${sk}"/><circle cx="63" cy="-218" r="12" fill="${sk}"/>
-    ${front}${face}${extra}</g>`;
+    <circle cx="-63" cy="-218" r="12" fill="${sk}" stroke="${shade(sk,-90)}" stroke-opacity=".3" stroke-width="3"/><circle cx="63" cy="-218" r="12" fill="${sk}" stroke="${shade(sk,-90)}" stroke-opacity=".3" stroke-width="3"/>
+    <circle cx="0" cy="-222" r="64" fill="${sk}" stroke="${shade(sk,-90)}" stroke-opacity=".3" stroke-width="3"/>
+    <circle cx="0" cy="-222" r="64" fill="url(#faceG)"/>
+    ${front}
+    <path d="M-34 -284 Q-6 -298 26 -288" stroke="#fff" stroke-opacity=".3" stroke-width="7" fill="none" stroke-linecap="round"/>
+    ${L.hair==="pigtails"?`<path d="M-62 -242 l-16 -10 v20z M-62 -242 l16 -10 v20z" fill="#e74c3c" transform="translate(-10 4)"/><path d="M62 -242 l-16 -10 v20z M62 -242 l16 -10 v20z" fill="#e74c3c" transform="translate(10 4)"/>`:""}
+    ${face}${extra}</g>`;
 }
 function shade(hex,amt){ const n=parseInt(hex.slice(1),16); const c=k=>Math.max(0,Math.min(255,((n>>k)&255)+amt)); return "#"+[16,8,0].map(k=>c(k).toString(16).padStart(2,"0")).join(""); }
 
@@ -199,14 +218,33 @@ const nightWindow = (inner="") => `<rect width="340" height="390" fill="#1b2650"
 
 // ===================== 페이지 =====================
 const pages = [];
-const art = svg => `<svg class="art" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">${svg}</svg>`;
+const FX = `<defs>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .25  0 0 0 .6 0"/></filter>
+ <radialGradient id="vig" cx=".5" cy=".45" r=".78"><stop offset=".58" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0f08" stop-opacity=".38"/></radialGradient>
+ <radialGradient id="faceG" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7a3b1a" stop-opacity=".22"/></radialGradient>
+ <linearGradient id="clothG" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e9b949"/><stop offset=".7" stop-color="#b9822a"/><stop offset="1" stop-color="#f6d77a"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>`;
+const art = svg => `<svg class="art" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">${FX}${svg}<rect width="1000" height="1000" fill="url(#vig)"/><rect width="1000" height="1000" filter="url(#grain)" opacity=".2"/></svg>`;
+const lbl = (x,y,t,size,color,rot=0,glow="") => `<div class="lbl" style="left:${x/10}%;top:${y/10}%;font-size:${size}px;color:${color};transform:translate(-50%,-50%) rotate(${rot}deg);text-shadow:${glow||"0 3px 0 rgba(0,0,0,.25)"}">${t}</div>`;
+const frame = (c="url(#gold)") => `<rect x="34" y="34" width="932" height="932" rx="34" fill="none" stroke="${c}" stroke-width="10"/><rect x="54" y="54" width="892" height="892" rx="24" fill="none" stroke="${c}" stroke-width="3" opacity=".8"/>`+
+  [[60,60],[940,60],[60,940],[940,940]].map(([x,y])=>`<path d="M${x} ${y-22} Q${x} ${y} ${x+22} ${y} Q${x} ${y} ${x} ${y+22} Q${x} ${y} ${x-22} ${y} Q${x} ${y} ${x} ${y-22}Z" fill="${c}"/>`).join("");
 const P = (svg, html) => pages.push(`<div class="page">${art(svg)}${html}</div>`);
 
 // 표지
-P(sky("g0","#0f1838","#4a2c6e")+stars(90)+moon(500,430,150)+
-  `<g transform="translate(500 430) rotate(-8)">${reindeer(130,-30,.38)}${reindeer(230,-50,.38)}<path d="M60 -40 L170 -60 M150 -60 L270 -80" stroke="#ffd200" stroke-width="3"/>${sleigh(-40,0,.42, santa(-20,-60,.42)+kid(-95,-55,.34,"wave"))}</g>`+
-  hill(880,"#e9f1fb")+pine(110,960,.9)+pine(870,970,.95)+kid(500,930,.95,"wave")+snow(60),
-  `<div class="title"><div class="t1">${O.name}의</div><div class="t2">특별한 크리스마스 이브</div></div><div class="byline">${O.year} 크리스마스 · 세상에 단 한 권</div>`);
+P(sky("g0","#0f1838","#4a2c6e")+stars(90)+moon(500,470,140)+
+  `<g transform="translate(500 470) rotate(-8)">${reindeer(130,-30,.38)}${reindeer(230,-50,.38)}<path d="M60 -40 L170 -60 M150 -60 L270 -80" stroke="#ffd200" stroke-width="3"/>${sleigh(-40,0,.42, santa(-20,-60,.42)+kid(-95,-55,.34,"wave"))}</g>`+
+  hill(880,"#e9f1fb")+pine(120,950,.85)+pine(880,960,.9)+`<circle cx="500" cy="760" r="170" fill="#ffe9a8" opacity=".35" filter="url(#blur)"/>`+kid(500,930,.95,"wave")+snow(60)+
+  `<path d="M200 200 H800 L780 234 L800 268 H200 L220 234Z" fill="#b3261e"/><path d="M200 200 L160 214 L178 240 L160 266 L210 268Z M800 200 L840 214 L822 240 L840 266 L790 268Z" fill="#8e1d17"/>
+   <path d="M210 208 H790 M210 260 H790" stroke="#ffd66b" stroke-width="2" stroke-dasharray="6 6" opacity=".7"/>`+frame(),
+  `<div class="title"><div class="t1">${O.name}<small>의</small></div></div><div class="ribbontext">특별한 크리스마스 이브</div>`);
+
+// 헌정 페이지
+P(`<rect width="1000" height="1000" fill="#fbf3e2"/>`+frame("#c9a24a")+
+  `<g transform="translate(500 175)"><path d="M-60 0 Q-30 -26 0 0 Q30 -26 60 0" stroke="#2e7d4f" stroke-width="10" fill="none"/><circle cx="-8" cy="-6" r="11" fill="#c0392b"/><circle cx="10" cy="-4" r="11" fill="#c0392b"/></g>`+
+  `<g transform="translate(500 860) scale(.9)">${badge(0,0,1)}</g>`,
+  `<div class="ded"><h2>${O.msg?O.name+"에게":"세상에서 가장 소중한 "+O.name+"에게"}</h2><div class="m">${O.msg||"이 이야기는 오직 너를 위해 만들어졌어.\n언제나 반짝반짝 빛나는 네가 되기를."}</div><div class="f">— ${O.from}</div></div>`);
 
 // 1. 창가
 P(room(nightWindow())+kid(300,730,1.25,"stand")+gift(130,740,90,70,"#3498db")+
@@ -215,14 +253,16 @@ P(room(nightWindow())+kid(300,730,1.25,"stand")+gift(130,740,90,70,"#3498db")+
 
 // 2. 루돌프 등장
 P(room(nightWindow(`<g transform="translate(-10 40)">${reindeer(0,330,.9)}</g>`))+kid(300,730,1.25,"wow")+
-  sparkle(610,300,20)+sparkle(850,200,14)+`<text x="560" y="640" font-family="Jua" font-size="60" fill="#c0392b">똑똑!</text>`,
-  `<div class="text">그때, ${B("똑똑!")} 누군가 창문을 두드렸어요.<br>빨간 코가 반짝반짝, 루돌프였어요!<br>“${B(N.voc)}, 산타 할아버지가 너를 찾고 계셔. 같이 가 줄래?”</div>`);
+  sparkle(610,300,20)+sparkle(850,200,14),
+  lbl(600,620,"똑똑!",52,"#c0392b",-8,"0 3px 0 #fff,0 0 12px #fff")+`<div class="text">그때, ${B("똑똑!")} 누군가 창문을 두드렸어요.<br>빨간 코가 반짝반짝, 루돌프였어요!<br>“${B(N.voc)}, 산타 할아버지가 너를 찾고 계셔. 같이 가 줄래?”</div>`);
 
 // 3. 하늘 여행
 P(sky("g3","#101a3d","#2f3f7a")+stars(110)+moon(820,170,70)+
   `<g transform="translate(470 470) rotate(-6)">${reindeer(260,-20,.55)}${reindeer(420,-45,.55)}<path d="M150 -40 L260 -60 M250 -60 L420 -85" stroke="#ffd200" stroke-width="4"/>${sleigh(0,0,.85, santa(10,-60,.75)+kid(-115,-60,.62,"cheer"))}</g>`+
-  hill(860,"#24305e")+[...Array(26)].map(()=>{const x=rnd()*1000,y=830+rnd()*140;return `<rect x="${x}" y="${y}" width="14" height="14" fill="#ffd77a" opacity="${.6+rnd()*.4}"/>`}).join("")+snow(40),
-  `<div class="text">${B(N.neun)} 썰매에 폴짝 올라탔어요.<br>휘이잉— 썰매가 별들 사이로 높이높이 날아올랐어요.<br>저 아래 ${B(O.town)}의 불빛이 반짝반짝 인사했어요.</div>`);
+  hill(860,"#24305e")+[...Array(26)].map(()=>{const x=rnd()*1000,y=830+rnd()*140;return `<rect x="${x}" y="${y}" width="14" height="14" fill="#ffd77a" opacity="${.6+rnd()*.4}"/>`}).join("")+snow(40)+
+  `<path d="M330 450 Q150 430 140 300 Q140 220 200 190" stroke="#ffe08a" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" fill="none" opacity=".9"/>`+[...Array(12)].map(()=>sparkle(80+rnd()*300,90+rnd()*140,6+rnd()*10)).join(""),
+  lbl(215,150,O.name,84,"#fff3c4",-6,"0 0 14px #ffd66b,0 0 34px #ffb84d")+
+  `<div class="text">${B(N.neun)} 썰매에 폴짝 올라탔어요. 휘이잉— 썰매가 별들 사이로 날아오르자, 지나간 자리마다 별가루가 반짝반짝! 밤하늘에 ${B(O.name)} 이름이 새겨졌어요. 저 아래 ${B(O.town)}의 불빛도 반짝반짝 인사했어요.</div>`);
 
 // 4. 선물 공장 (고장)
 P(`<rect width="1000" height="1000" fill="#7a3b2e"/><rect y="0" width="1000" height="640" fill="#f0c987"/>
@@ -230,11 +270,11 @@ P(`<rect width="1000" height="1000" fill="#7a3b2e"/><rect y="0" width="1000" hei
   <rect x="330" y="230" width="340" height="300" rx="20" fill="#8e9aaf"/><rect x="360" y="260" width="280" height="120" rx="10" fill="#5d6d7e"/>
   <circle cx="420" cy="320" r="30" fill="#e74c3c"/><circle cx="500" cy="320" r="30" fill="#7f8c8d"/><circle cx="580" cy="320" r="30" fill="#7f8c8d"/>
   <path d="M600 230 q20 -60 -10 -100 q40 -10 30 -60 q50 30 20 90 q30 20 0 70" fill="#cfd6df" opacity=".9"/>
-  <text x="440" y="470" font-family="Jua" font-size="44" fill="#fff">고장!</text>
+  
   <rect x="0" y="560" width="1000" height="40" fill="#4d4d4d"/>${gift(150,560,80,70,"#e74c3c")}${gift(260,560,70,60,"#3498db")}${gift(800,560,90,80,"#9b59b6")}
   <rect y="600" width="1000" height="400" fill="#c98d5a"/>`+
   elf(160,710,1.3,"#27ae60")+elf(830,730,1.3,"#16a085")+elf(690,670,1,"#2ecc71")+kid(450,750,1.15,"wow"),
-  `<div class="text">북극의 선물 공장에 도착했어요.<br>그런데 이게 웬일이에요? 선물 기계가 ${B("푸슉—")} 멈춰 버렸지 뭐예요!<br>요정들이 발을 동동 굴렀어요.</div>`);
+  lbl(400,180,"고장!",56,"#fff",-6,"0 3px 0 #7a2e1f,0 0 10px #c0392b")+`<div class="text">북극의 선물 공장에 도착했어요.<br>그런데 이게 웬일이에요? 선물 기계가 ${B("푸슉—")} 멈춰 버렸지 뭐예요!<br>요정들이 발을 동동 굴렀어요.</div>`);
 
 // 5. 산타와 대화
 P(`<rect width="1000" height="1000" fill="#f6e3c0"/><rect y="640" width="1000" height="360" fill="#b8774a"/>
@@ -257,13 +297,13 @@ P(`<rect width="1000" height="1000" fill="#f0c987"/><rect y="600" width="1000" h
 // 7. 별 배지
 P(sky("g7","#3b1f4f","#7a3b5e")+stars(60)+[...Array(14)].map(()=>sparkle(rnd()*1000,rnd()*600,8+rnd()*16)).join("")+
   `<rect y="680" width="1000" height="320" fill="#e9f1fb"/>`+santa(620,750,1.3,"give")+badge(450,620,1.3)+kid(330,750,1.2,"cheer")+elf(870,750,.9,"#27ae60",true),
-  `<div class="text">산타 할아버지가 ${B(N.ege)} 금빛 별 배지를 달아 주었어요.<br>“올해의 반짝반짝 어린이, ${B(O.name)}! 정말 고맙구나.”<br>요정들이 모두 박수를 쳤어요. 짝짝짝!</div>`);
+  `<div class="text sky">산타 할아버지가 ${B(N.ege)} 금빛 별 배지를 달아 주었어요.<br>“올해의 반짝반짝 어린이, ${B(O.name)}! 정말 고맙구나.”<br>요정들이 모두 박수를 쳤어요. 짝짝짝!</div>`);
 
 // 8. 귀가
-P(sky("g8","#0f1838","#33295e")+stars(90)+moon(180,160,60)+
-  `<g transform="translate(700 260) rotate(-10)">${reindeer(150,-10,.35)}${sleigh(0,0,.45, santa(10,-60,.42))}</g>`+
+P(sky("g8","#0f1838","#33295e")+stars(90)+moon(150,330,55)+
+  `<g transform="translate(760 400) rotate(-10)">${reindeer(150,-10,.35)}${sleigh(0,0,.45, santa(10,-60,.42))}</g>`+
   hill(820,"#eef4fb")+house(500,680,1.4,false)+pine(140,730,.8)+pine(870,730,.9)+snow(70),
-  `<div class="text">썰매를 타고 집에 돌아오니, ${B(O.family)} 모두 새근새근 자고 있었어요.<br>${B(N.do)} 살금살금 침대에 들어가 스르르 꿈나라로 떠났어요.</div>`);
+  `<div class="text sky">썰매를 타고 집에 돌아오니, ${B(O.family)} 모두 새근새근 자고 있었어요.<br>${B(N.do)} 살금살금 침대에 들어가 스르르 꿈나라로 떠났어요.</div>`);
 
 // 9. 아침
 P(`<rect width="1000" height="1000" fill="#fbe7c6"/><rect y="700" width="1000" height="300" fill="#c98d5a"/>
@@ -285,13 +325,11 @@ P(`<rect width="1000" height="1000" fill="#7a3b2e"/><rect x="70" y="70" width="8
    <div class="sign">북극에서, 산타 할아버지가</div></div>`);
 
 // 11. 마지막
-P(sky("g11","#0f1838","#4a2c6e")+stars(120)+snow(50)+hill(900,"#e9f1fb"),
-  O.msg ? `<div class="endnote"><span class="big">${O.name}에게</span><div class="msg">${O.msg}</div><div class="from">— ${O.from}</div>
-    <div class="ded">이 책은 세상에 하나뿐인 ${O.name}에게 주는<br>${O.year}년 크리스마스 선물입니다.</div></div>`
-        : `<div class="endnote"><span class="big">메리 크리스마스!</span>이 책은 ${j(O.from,"이","가")}<br>세상에 하나뿐인 ${O.name}에게 주는<br>${O.year}년 크리스마스 선물입니다.</div>`);
+P(sky("g11","#0f1838","#4a2c6e")+stars(120)+snow(50)+hill(900,"#e9f1fb")+pine(160,960,.8)+pine(840,965,.85)+frame(),
+  `<div class="endnote"><span class="big" style="font-size:56px">끝</span>메리 크리스마스, ${O.name}!<br><span style="font-size:14px;opacity:.8">이 책은 ${j(O.from,"이","가")} 세상에 하나뿐인 ${O.name}에게 주는<br>${O.year}년 크리스마스 선물입니다.</span></div>`);
 
 document.getElementById("book").innerHTML = pages.join("");
-document.querySelectorAll(".page").forEach((p,i)=>{ if(i>0&&i<pages.length-1){const d=document.createElement("div");d.className="pno";d.textContent=i;p.appendChild(d);} });
+document.querySelectorAll(".page").forEach((p,i)=>{ if(i>1&&i<pages.length-1){const d=document.createElement("div");d.className="pno";d.textContent=i-1;p.appendChild(d);} });
 async function tokenOk(){ if(!ORDER_NO||!crypto.subtle) return false; try{
   const key=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
   const sig=Uint8Array.from(atob(TOKEN.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0));
