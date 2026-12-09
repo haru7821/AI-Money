@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단한권 | 내 동화책 만들기</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Jua;src:url(fonts/jua-korean-400-normal.woff2),url(fonts/jua-latin-400-normal.woff2)}
+@font-face{font-family:Gowun;src:url(fonts/gowun-dodum-korean-400-normal.woff2),url(fonts/gowun-dodum-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Gowun,sans-serif;background:#fbf4e8;color:#3a2e2a;word-break:keep-all}
+header{background:#1b2650;color:#fff;text-align:center;padding:28px 16px}
+header h1{font:400 30px Jua,sans-serif}header h1 span{color:#ffe08a}header p{opacity:.85;margin-top:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:380px 1fr;gap:24px}
+form{background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(0,0,0,.06);align-self:start;position:sticky;top:16px}
+h2{font:400 20px Jua,sans-serif;margin:14px 0 8px;color:#a23b2a}h2:first-child{margin-top:0}
+label{display:block;font-size:14px;margin:10px 0 4px;color:#6a5a50}
+input{width:100%;padding:10px 12px;border:1.5px solid #e6d8c6;border-radius:10px;font:15px Gowun,sans-serif}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{border:2px solid #e6d8c6;background:#fff;border-radius:999px;padding:6px 12px;font:14px Gowun,sans-serif;cursor:pointer}
+.sw button.on{border-color:#c0392b;background:#fdecea}.sw .dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px;border:1px solid rgba(0,0,0,.15)}
+.code{margin-top:18px;background:#1b2650;color:#fff;border-radius:14px;padding:16px}
+.code b{font:400 18px Jua,sans-serif;color:#ffe08a}.code p{font-size:13px;opacity:.85;margin:6px 0 10px}
+.code textarea{width:100%;height:70px;border-radius:8px;border:0;padding:8px;font:12px monospace;resize:none}
+.btn{display:block;width:100%;text-align:center;margin-top:10px;padding:14px;border-radius:999px;border:0;font:400 18px Jua,sans-serif;cursor:pointer;text-decoration:none}
+.b1{background:#ffe08a;color:#7a2e1f}.b2{background:#03c75a;color:#fff}
+iframe{width:100%;height:calc(100vh - 40px);border:0;border-radius:18px;background:#ddd}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}form{position:static}iframe{height:80vh}}
+</style></head><body>
+<header><h1>우리 아이가 주인공인 <span>산타 동화책</span></h1><p id="hello">주문해 주셔서 감사합니다! 정보를 입력하면 바로 책이 만들어지고, PDF로 내려받을 수 있어요.</p></header>
+<div class="wrap">
+<form id="f" onsubmit="return false">
+ <h2>1. 아이 정보</h2>
+ <label>아이 이름</label><input name="name" value="서준" maxlength="6">
+ <label>나이</label><input name="age" value="6" type="number" min="1" max="12">
+ <label>받고 싶은 선물</label><input name="gift" value="공룡 로봇" maxlength="14">
+ <label>올해 한 착한 일 (예: 동생에게 장난감을 양보한)</label><input name="deed" value="동생에게 장난감을 양보한" maxlength="30">
+ <label>사는 곳</label><input name="town" value="우리 동네" maxlength="10">
+ <label>함께 사는 가족</label><input name="family" value="엄마랑 아빠" maxlength="14">
+ <label>선물하는 사람</label><input name="from" value="엄마 아빠" maxlength="14">
+ <label>아이에게 전하고 싶은 말 (마지막 장에 들어가요, 150자)</label><textarea name="msg" maxlength="150" rows="4" style="width:100%;padding:10px 12px;border:1.5px solid #e6d8c6;border-radius:10px;font:15px Gowun,sans-serif;resize:vertical">서준아, 올해도 건강하게 자라줘서 고마워. 사랑해!</textarea>
+ <h2>2. 아이 모습</h2>
+ <label>헤어스타일</label><div class="sw" data-k="hair"><button data-v="short" class="on">짧은 머리</button><button data-v="long">긴 머리</button><button data-v="pigtails">양갈래</button><button data-v="curly">곱슬</button></div>
+ <label>머리색</label><div class="sw" data-k="hairColor"><button data-v="#2a1d16" class="on"><i class="dot" style="background:#2a1d16"></i>검정</button><button data-v="#5a3a22"><i class="dot" style="background:#5a3a22"></i>갈색</button><button data-v="#9a6a3a"><i class="dot" style="background:#9a6a3a"></i>밝은 갈색</button></div>
+ <label>피부톤</label><div class="sw" data-k="skin"><button data-v="#f8dcc2" class="on"><i class="dot" style="background:#f8dcc2"></i>밝은</button><button data-v="#e8b98e"><i class="dot" style="background:#e8b98e"></i>중간</button><button data-v="#a8724a"><i class="dot" style="background:#a8724a"></i>어두운</button></div>
+ <label>옷 색</label><div class="sw" data-k="outfit"><button data-v="#4a90d9" class="on"><i class="dot" style="background:#4a90d9"></i>파랑</button><button data-v="#e86a92"><i class="dot" style="background:#e86a92"></i>분홍</button><button data-v="#3fa36b"><i class="dot" style="background:#3fa36b"></i>초록</button><button data-v="#f2b631"><i class="dot" style="background:#f2b631"></i>노랑</button><button data-v="#8e6bd6"><i class="dot" style="background:#8e6bd6"></i>보라</button></div>
+ <label>안경</label><div class="sw" data-k="glasses"><button data-v="" class="on">없음</button><button data-v="1">있음</button></div>
+ <div class="code"><b>완성했나요?</b><p>입력한 내용은 이 기기에 자동 저장돼요. 언제든 이 링크로 다시 들어와 고치고 다시 받을 수 있어요.</p>
+  <button class="btn b1" id="dl">PDF 책 다운로드</button><p id="st" style="text-align:center;margin-top:8px"></p></div>
+</form>
+<iframe id="pv" title="미리보기"></iframe>
+</div>
+<script>
+const f=document.getElementById('f'), look={hair:'short',hairColor:'#2a1d16',skin:'#f8dcc2',outfit:'#4a90d9',glasses:false};
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const LOOKS={hair:["short","long","pigtails","curly"],hairColor:["#2a1d16","#5a3a22","#9a6a3a"],skin:["#f8dcc2","#e8b98e","#a8724a"],outfit:["#4a90d9","#e86a92","#3fa36b","#f2b631","#8e6bd6"]};
+const compact=d=>[d.name,d.age,d.gift,d.deed,d.town,d.family,d.from,["hair","hairColor","skin","outfit"].map(k=>LOOKS[k].indexOf(d.look[k])).join("")+(d.look.glasses?"1":"0"),d.msg];
+const TOKEN=new URLSearchParams(location.hash.slice(1)).get('t')||'', NO=TOKEN.split('.')[0]||'none';
+function order(){const d=Object.fromEntries(new FormData(f));d.age=+d.age||5;d.year=2026;d.look={...look};
+  for(const k of['name','gift','deed','town','family','from']) d[k]=(d[k]||'').trim()||({name:'우리아이',gift:'선물',deed:'친구를 도와준',town:'우리 동네',family:'가족들',from:'사랑하는 가족'})[k];
+  return d;}
+let t; function update(){clearTimeout(t);t=setTimeout(()=>{const o=order();localStorage.setItem('dh_'+NO,JSON.stringify({o,look}));const c=enc(compact(o));document.getElementById('pv').src='book.html?v='+Date.now()+'#d='+c+'&t='+encodeURIComponent(TOKEN);},350);}
+document.querySelectorAll('.sw').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');look[g.dataset.k]=g.dataset.k==='glasses'?!!b.dataset.v:b.dataset.v;update();}));
+f.addEventListener('input',update);
+// 저장된 입력 복원
+const saved=JSON.parse(localStorage.getItem('dh_'+NO)||'null');
+if(saved){ for(const [k,v] of Object.entries(saved.o)) if(f.elements[k]&&k!=='look') f.elements[k].value=v; Object.assign(look,saved.look);
+  document.querySelectorAll('.sw').forEach(g=>g.querySelectorAll('button').forEach(b=>{const v=g.dataset.k==='glasses'?!!b.dataset.v:b.dataset.v;b.classList.toggle('on',v===look[g.dataset.k]);})); }
+const st=document.getElementById('st'), pv=document.getElementById('pv');
+pv.addEventListener('load',async()=>{ await pv.contentWindow.READY; if(!pv.contentWindow.UNLOCKED){document.getElementById('hello').textContent='주문 링크가 올바르지 않아요. 받으신 링크 전체를 그대로 열어 주세요. (미리보기만 가능)';document.getElementById('dl').disabled=true;document.getElementById('dl').style.opacity=.4;} });
+document.getElementById('dl').onclick=async()=>{ const w=pv.contentWindow; if(!w.UNLOCKED) return; const b=document.getElementById('dl'); b.disabled=true;
+  try{ await w.makePdf((i,n)=>st.textContent=`책을 만드는 중... ${i}/${n}`); st.textContent='다운로드 완료! 파일 앱(다운로드 폴더)을 확인하세요.'; }catch(e){ st.textContent='오류가 났어요. 잠시 후 다시 눌러 주세요.'; } b.disabled=false; };
+update();
+</script></body></html>

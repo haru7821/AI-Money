@@ -21,6 +21,10 @@ body{background:#ddd}
 .letter h2{font-family:Jua,sans-serif;font-weight:400;font-size:26px;color:#a23b2a;margin-bottom:14px}
 .letter .sign{text-align:right;margin-top:18px;font-family:Jua,sans-serif;font-size:20px;color:#a23b2a}
 .endnote{position:absolute;top:50%;left:12%;right:12%;transform:translateY(-50%);text-align:center;font-family:Gowun,sans-serif;color:#fff8e7;font-size:18px;line-height:2}
+.endnote .msg{font-size:21px;line-height:1.9;margin:6px 0 14px;color:#fff;white-space:pre-line}
+.endnote .from{font-family:Jua,sans-serif;color:#ffe08a;font-size:20px;margin-bottom:26px}
+.endnote .ded{font-size:14px;opacity:.8;line-height:1.8}
+.ono{position:absolute;bottom:2.5%;right:4%;font:11px Gowun,sans-serif;color:rgba(255,255,255,.55)}
 .endnote .big{font-family:Jua,sans-serif;font-size:30px;color:#ffe08a;display:block;margin-bottom:10px}
 .pno{position:absolute;bottom:2%;left:0;right:0;text-align:center;font:12px Gowun,sans-serif;color:rgba(255,255,255,.7)}
 .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5}
@@ -32,6 +36,7 @@ body{background:#ddd}
 </head>
 <body>
 <div id="book"></div>
+<script src="vendor/html2canvas.min.js"></script><script src="vendor/jspdf.umd.min.js"></script>
 <script>
 // ===================== 주문 데이터 =====================
 // 주문 데이터: 주문 코드(#d=...)가 있으면 그것을 사용
@@ -39,9 +44,14 @@ const HP = new URLSearchParams(location.hash.slice(1));
 const decode = c => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')), ch=>ch.charCodeAt(0))));
 const LOOKS={hair:["short","long","pigtails","curly"],hairColor:["#2a1d16","#5a3a22","#9a6a3a"],skin:["#f8dcc2","#e8b98e","#a8724a"],outfit:["#4a90d9","#e86a92","#3fa36b","#f2b631","#8e6bd6"]};
 function fromCode(c){ const a=decode(c); if(!Array.isArray(a)) return a; const L=a[7]||"00000";
-  return {name:a[0],age:a[1],gift:a[2],deed:a[3],town:a[4],family:a[5],from:a[6],year:2026,
+  return {name:a[0],age:a[1],gift:a[2],deed:a[3],town:a[4],family:a[5],from:a[6],msg:a[8]||"",year:2026,
     look:{hair:LOOKS.hair[+L[0]],hairColor:LOOKS.hairColor[+L[1]],skin:LOOKS.skin[+L[2]],outfit:LOOKS.outfit[+L[3]],glasses:L[4]==="1"}}; }
-const FROM_CODE = HP.get('d') ? fromCode(HP.get('d')) : null;
+const esc=v=>typeof v==="string"?v.replace(/[<>&"']/g,ch=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"})[ch]):v;
+function clean(o){ for(const k in o) if(k!=="look") o[k]=esc(o[k]); return o; }
+const FROM_CODE = HP.get('d') ? clean(fromCode(HP.get('d'))) : null;
+const PUB = {"kty":"EC","crv":"P-256","x":"bVBl8VwacRQWSGJYqE00aS9wOB0oKNPyNYdmyKsz_ok","y":"ohG7mtTv6WaARuEiF5L1UOZeTJhvFbF2EkigL4_Giu8"};
+const TOKEN = HP.get('t') || "";
+const ORDER_NO = /^DH\d{4}\./.test(TOKEN) ? TOKEN.split('.')[0] : "";
 const KEY_HASH = "9009668a65ffd60c2ff3e055581c6541a476690d2c4e86bd644e11d3f486195a";
 const O = window.ORDER || FROM_CODE || {
   name:"서준", age:6, gift:"공룡 로봇", deed:"동생에게 장난감을 양보한", town:"우리 동네",
@@ -276,16 +286,33 @@ P(`<rect width="1000" height="1000" fill="#7a3b2e"/><rect x="70" y="70" width="8
 
 // 11. 마지막
 P(sky("g11","#0f1838","#4a2c6e")+stars(120)+snow(50)+hill(900,"#e9f1fb"),
-  `<div class="endnote"><span class="big">메리 크리스마스!</span>이 책은 ${j(O.from,"이","가")}<br>세상에 하나뿐인 ${O.name}에게 주는<br>${O.year}년 크리스마스 선물입니다.</div>`);
+  O.msg ? `<div class="endnote"><span class="big">${O.name}에게</span><div class="msg">${O.msg}</div><div class="from">— ${O.from}</div>
+    <div class="ded">이 책은 세상에 하나뿐인 ${O.name}에게 주는<br>${O.year}년 크리스마스 선물입니다.</div></div>`
+        : `<div class="endnote"><span class="big">메리 크리스마스!</span>이 책은 ${j(O.from,"이","가")}<br>세상에 하나뿐인 ${O.name}에게 주는<br>${O.year}년 크리스마스 선물입니다.</div>`);
 
 document.getElementById("book").innerHTML = pages.join("");
 document.querySelectorAll(".page").forEach((p,i)=>{ if(i>0&&i<pages.length-1){const d=document.createElement("div");d.className="pno";d.textContent=i;p.appendChild(d);} });
-async function unlocked(){ const k=HP.get('k'); if(window.ORDER) return true; if(!k||!crypto.subtle) return false;
+async function tokenOk(){ if(!ORDER_NO||!crypto.subtle) return false; try{
+  const key=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  const sig=Uint8Array.from(atob(TOKEN.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),ch=>ch.charCodeAt(0));
+  return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,sig,new TextEncoder().encode(ORDER_NO)); }catch(e){return false;} }
+async function unlocked(){ const k=HP.get('k'); if(window.ORDER) return true; if(await tokenOk()) return true; if(!k||!crypto.subtle) return false;
   const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)); return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')===KEY_HASH; }
 window.READY = Promise.all([document.fonts.ready, unlocked()]).then(([_,ok])=>{
   if(!ok){ document.querySelectorAll('.page').forEach(p=>{const w=document.createElement('div');w.className='wm';w.innerHTML='<span>단한권 미리보기</span>';p.appendChild(w);}); }
-  else if(!window.ORDER){ const b=document.createElement('button'); b.id='savebar'; b.textContent='PDF로 저장 (인쇄 → PDF로 저장)'; b.onclick=()=>window.print(); document.body.appendChild(b); document.title=O.name+'_크리스마스동화'; }
-  return true; });
+  else if(!window.ORDER){ document.title=O.name+'_크리스마스동화';
+    if(ORDER_NO){ const last=document.querySelectorAll('.page'); const d=document.createElement('div'); d.className='ono'; d.textContent='단한권 · 주문번호 '+ORDER_NO; last[last.length-1].appendChild(d); }
+    if(window.top===window){ const b=document.createElement('button'); b.id='savebar'; b.textContent='PDF 다운로드'; b.onclick=()=>makePdf(); document.body.appendChild(b); } }
+  window.UNLOCKED=ok; return true; });
+
+// 브라우저에서 바로 PDF 파일 만들기 (휴대폰 포함)
+window.makePdf = async (onProgress=()=>{}) => {
+  const pagesEl=[...document.querySelectorAll('.page')], {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({unit:'mm',format:[210,210],orientation:'portrait'});
+  for(let i=0;i<pagesEl.length;i++){ onProgress(i+1,pagesEl.length);
+    const cv=await html2canvas(pagesEl[i],{scale:2,useCORS:true,backgroundColor:null,logging:false});
+    if(i) pdf.addPage([210,210],'portrait'); pdf.addImage(cv.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,210); }
+  pdf.save(`${O.name}_크리스마스동화.pdf`); };
 </script>
 </body>
 </html>
