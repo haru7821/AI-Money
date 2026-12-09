@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>온결 베이커리 | 매일 아침 7시, 갓 구운 천연발효빵</title>
+<meta name="description" content="천연발효종으로 48시간 숙성한 빵. 매일 아침 7시 오픈, 예약 픽업 가능.">
+<style>
+:root{--ink:#2b2118;--cream:#fbf6ee;--crust:#b5651d;--soft:#efe4d2;--muted:#7a6a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(251,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:20px}
+.logo span{color:var(--crust)}
+nav a{margin-left:24px;font-size:15px;color:var(--muted)}
+nav a:hover{color:var(--crust)}
+.btn{display:inline-block;background:var(--crust);color:#fff;padding:14px 26px;border-radius:999px;font-weight:700;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.hero{padding:96px 0 80px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.eyebrow{color:var(--crust);font-weight:700;font-size:14px;letter-spacing:.08em}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.2;letter-spacing:-.03em;margin:14px 0 20px}
+.lead{font-size:18px;color:var(--muted);margin-bottom:32px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.art{aspect-ratio:1;border-radius:32px;background:radial-gradient(circle at 30% 30%,#e9b97a,#b5651d 60%,#7a3e10);position:relative;overflow:hidden;box-shadow:0 30px 60px -20px rgba(122,62,16,.45)}
+.art::before{content:"";position:absolute;inset:18% 12%;border-radius:50%;border:3px dashed rgba(255,240,220,.55);transform:rotate(-18deg)}
+.art::after{content:"48h";position:absolute;right:24px;bottom:20px;font-size:64px;font-weight:900;color:rgba(255,245,230,.85);letter-spacing:-.04em}
+.badges{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.badges b{display:block;font-size:26px;color:var(--crust)}
+.badges small{color:var(--muted)}
+section{padding:80px 0}
+h2{font-size:32px;letter-spacing:-.02em;margin-bottom:12px}
+.sub{color:var(--muted);margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:28px}
+.card .tag{display:inline-block;font-size:12px;background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px;margin-bottom:16px}
+.price{font-weight:800;font-size:18px}
+.story{background:var(--ink);color:var(--cream)}
+.story .sub{color:#cdbfae}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.steps div{border-top:2px solid var(--crust);padding-top:18px}
+.steps div::before{counter-increment:s;content:"0" counter(s);font-weight:900;color:var(--crust);font-size:14px}
+.steps h4{font-size:18px;margin:6px 0}
+.steps p{color:#cdbfae;font-size:14px}
+.reviews .card p{color:var(--ink);font-size:16px}
+.reviews .who{color:var(--muted);font-size:14px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.info dt{font-weight:700;margin-top:16px}
+.info dd{color:var(--muted)}
+.map{aspect-ratio:4/3;border-radius:20px;background:repeating-linear-gradient(45deg,var(--soft) 0 12px,#f6eee2 12px 24px);display:grid;place-items:center;color:var(--muted);font-size:14px}
+.reserve{background:var(--crust);color:#fff;border-radius:28px;padding:56px;text-align:center}
+.reserve h2{margin-bottom:10px}
+.reserve .btn{background:#fff;color:var(--crust);margin-top:24px}
+footer{padding:40px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:820px){.hero,.visit{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}nav{display:none}.hero{padding-top:56px}.reserve{padding:40px 24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#">온결<span>.</span></a>
+<nav><a href="#menu">메뉴</a><a href="#story">만드는 방식</a><a href="#visit">오시는 길</a></nav>
+<a class="btn" href="#reserve" style="padding:10px 20px;font-size:14px">픽업 예약</a></div></header>
+
+<main>
+<div class="wrap hero">
+ <div>
+  <div class="eyebrow">NATURAL SOURDOUGH BAKERY</div>
+  <h1>48시간 기다린 빵이<br>아침 7시에 나옵니다</h1>
+  <p class="lead">이스트 대신 직접 키운 발효종으로, 첨가물 없이. 속이 편한 빵을 매일 아침 소량만 굽습니다.</p>
+  <div class="cta"><a class="btn" href="#reserve">오늘 빵 예약하기</a><a class="btn ghost" href="#menu">메뉴 보기</a></div>
+  <div class="badges"><div><b>48h</b><small>저온 숙성</small></div><div><b>0</b><small>합성 첨가물</small></div><div><b>07:00</b><small>매일 오픈</small></div></div>
+ </div>
+ <div class="art" role="img" aria-label="갓 구운 사워도우"></div>
+</div>
+
+<section id="menu"><div class="wrap">
+ <h2>오늘의 대표 빵</h2><p class="sub">오전 11시 전후로 품절되는 날이 많아요. 예약하시면 따로 챙겨둡니다.</p>
+ <div class="grid">
+  <div class="card"><span class="tag">BEST</span><h3>시그니처 캄파뉴</h3><p>통밀 30%, 겉은 바삭하고 속은 촉촉. 샌드위치·토스트용으로 좋아요.</p><div class="price">7,500원</div></div>
+  <div class="card"><span class="tag">아침 한정</span><h3>무화과 호두 깜빠뉴</h3><p>건무화과와 볶은 호두를 아낌없이. 크림치즈와 잘 어울려요.</p><div class="price">8,500원</div></div>
+  <div class="card"><span class="tag">비건</span><h3>올리브 치아바타</h3><p>올리브유 듬뿍, 버터·우유·계란 없이 만든 담백한 빵.</p><div class="price">5,000원</div></div>
+ </div>
+</div></section>
+
+<section class="story" id="story"><div class="wrap">
+ <h2>빨리 만들지 않습니다</h2><p class="sub">한 덩이가 나오기까지 이틀이 걸립니다.</p>
+ <div class="steps">
+  <div><h4>발효종 먹이기</h4><p>매일 밤 밀가루와 물로 발효종을 깨웁니다.</p></div>
+  <div><h4>반죽 &amp; 접기</h4><p>4시간 동안 손으로 접어 글루텐을 잡습니다.</p></div>
+  <div><h4>저온 숙성</h4><p>4℃에서 36시간, 풍미가 깊어지는 시간.</p></div>
+  <div><h4>새벽 굽기</h4><p>새벽 4시, 돌 오븐에서 굽습니다.</p></div>
+ </div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+ <h2>손님들이 남긴 말</h2><p class="sub">※ 포트폴리오용 예시 문구입니다.</p>
+ <div class="grid">
+  <div class="card"><p>"빵 먹으면 늘 더부룩했는데 여기 캄파뉴는 괜찮아요."</p><div class="who">— 동네 단골</div></div>
+  <div class="card"><p>"예약해두고 출근길에 픽업. 아침이 달라졌어요."</p><div class="who">— 직장인 손님</div></div>
+  <div class="card"><p>"무화과 호두는 오전에 안 가면 없어요. 꼭 예약!"</p><div class="who">— 주말 손님</div></div>
+ </div>
+</div></section>
+
+<section id="visit"><div class="wrap visit">
+ <div class="info"><h2>오시는 길</h2>
+  <dl><dt>영업시간</dt><dd>화–일 07:00 – 18:00 (월요일 휴무, 소진 시 마감)</dd>
+  <dt>주소</dt><dd>OO시 OO구 OO로 00, 1층</dd>
+  <dt>주차</dt><dd>매장 앞 2대 / 인근 공영주차장</dd></dl></div>
+ <div class="map">지도 영역 (네이버·카카오 지도 삽입)</div>
+</div></section>
+
+<section id="reserve"><div class="wrap"><div class="reserve">
+ <h2>내일 아침 빵, 지금 예약하세요</h2>
+ <p>전날 오후 8시까지 예약하면 원하는 시간에 준비해 둡니다.</p>
+ <a class="btn" href="#">네이버 예약 / 카카오톡 문의</a>
+</div></div></section>
+</main>
+<footer>© 온결 베이커리 · 포트폴리오 샘플 (가상의 매장)</footer>
+</body>
+</html>
